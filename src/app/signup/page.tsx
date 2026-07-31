@@ -6,6 +6,11 @@ export const metadata: Metadata = {
   description: "Create a role-aware EquiX account in a polished light-mode flow.",
 };
 
-export default function SignupPage() {
-  return <AuthPage mode="signup" />;
+export default async function SignupPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string }>;
+}) {
+  const { next } = await searchParams;
+  return <AuthPage mode="signup" nextPath={next || "/dashboard"} />;
 }

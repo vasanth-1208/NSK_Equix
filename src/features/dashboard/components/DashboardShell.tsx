@@ -3,25 +3,22 @@
 import dynamic from "next/dynamic";
 import { useMemo, useRef, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
 import { Container } from "../../../components/layout/Container";
 import { Section } from "../../../components/layout/Section";
 import { Sidebar } from "./Sidebar";
 import { TopBar } from "./TopBar";
 import { WelcomeHero } from "./WelcomeHero";
-import { AIAssistant } from "./AIAssistant";
 import { ContinueLearning } from "./ContinueLearning";
 import { ProgressCards } from "./ProgressCards";
 import { RecommendationGrid } from "./RecommendationGrid";
 import { CategoryGrid } from "./CategoryGrid";
 import { WeeklyGoals } from "./WeeklyGoals";
 import { AchievementPanel } from "./AchievementPanel";
-import { LeaderboardPanel } from "./LeaderboardPanel";
 import { dashboardNavItems } from "../constants";
 import type { DashboardSectionId } from "../types";
 import { usePrefersReducedMotion } from "../../../hooks/usePrefersReducedMotion";
 import { cn } from "../../../lib/utils";
-import { BookOpen, Home, Sparkles, Trophy, UserRound } from "lucide-react";
+import { BookOpen, Home, Trophy, UserRound } from "lucide-react";
 
 const ActivityFeed = dynamic(
   () => import("./ActivityFeed").then((module) => module.ActivityFeed),
@@ -44,7 +41,6 @@ export function DashboardShell() {
   const [collapsed, setCollapsed] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const reducedMotion = usePrefersReducedMotion();
-  const assistantRef = useRef<HTMLDivElement | null>(null);
   const router = useRouter();
 
   const scrollToSection = useCallback((id: string) => {
@@ -59,19 +55,9 @@ export function DashboardShell() {
   }, [router]);
 
   const handleSearchFocus = useCallback(() => {
-    assistantRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    const coursesSection = document.getElementById("recommendations");
+    coursesSection?.scrollIntoView({ behavior: "smooth", block: "center" });
   }, []);
-
-  const mobileNav = useMemo(
-    () => [
-      { id: "home" as const, label: "Home", icon: Home },
-      { id: "continue-learning" as const, label: "Learn", icon: BookOpen },
-      { id: "ai-assistant" as const, label: "AI", icon: Sparkles },
-      { id: "weekly-goals" as const, label: "Goals", icon: Trophy },
-      { id: "progress" as const, label: "Profile", icon: UserRound },
-    ],
-    []
-  );
 
   return (
     <div className="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(219,234,254,0.9),_transparent_36%),linear-gradient(180deg,_#ffffff_0%,_#f8fbff_100%)] text-slate-900">
@@ -100,9 +86,6 @@ export function DashboardShell() {
           <main className="space-y-8 px-4 py-6 pb-28 sm:px-6 lg:px-8">
             <div id="home" className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
               <WelcomeHero />
-              <div ref={assistantRef}>
-                <AIAssistant query={searchQuery} onQueryChange={setSearchQuery} />
-              </div>
             </div>
 
             <Section id="continue-learning" className="py-0">
@@ -114,9 +97,6 @@ export function DashboardShell() {
             </Section>
 
             <div className="grid gap-6 xl:grid-cols-[1fr_0.9fr]">
-              <Section id="leaderboard" className="py-0">
-                <LeaderboardPanel />
-              </Section>
               <Section id="recommendations" className="py-0">
                 <RecommendationGrid filter={searchQuery} />
               </Section>
@@ -144,8 +124,13 @@ export function DashboardShell() {
       </div>
 
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-blue-100 bg-white/90 backdrop-blur-xl lg:hidden">
-        <div className="grid grid-cols-5 gap-1 px-2 py-2">
-          {mobileNav.map((item) => {
+        <div className="grid grid-cols-4 gap-1 px-2 py-2">
+          {[
+            { id: "home" as const, label: "Home", icon: Home },
+            { id: "continue-learning" as const, label: "Learning Path", icon: BookOpen },
+            { id: "weekly-goals" as const, label: "Goals", icon: Trophy },
+            { id: "progress" as const, label: "Profile", icon: UserRound },
+          ].map((item) => {
             const Icon = item.icon;
             return (
               <button

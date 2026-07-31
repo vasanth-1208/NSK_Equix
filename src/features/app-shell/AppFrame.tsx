@@ -12,6 +12,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
   const [searchQuery, setSearchQuery] = useState("");
   const pathname = usePathname();
   const router = useRouter();
+  const activeId = pathname.startsWith("/courses") ? "/courses" : pathname;
 
   const handleNavigate = useCallback(
     (id: string) => {
@@ -29,13 +30,13 @@ export function AppFrame({ children }: { children: ReactNode }) {
       </div>
 
       <div className="relative z-10 flex min-h-screen">
-        <Sidebar
-          collapsed={collapsed}
-          onToggle={() => setCollapsed((value) => !value)}
-          onNavigate={handleNavigate}
-          items={appNavItems}
-          activeId={pathname}
-        />
+          <Sidebar
+            collapsed={collapsed}
+            onToggle={() => setCollapsed((value) => !value)}
+            onNavigate={handleNavigate}
+            items={appNavItems}
+            activeId={activeId}
+          />
 
         <div className="min-w-0 flex-1">
           <TopBar

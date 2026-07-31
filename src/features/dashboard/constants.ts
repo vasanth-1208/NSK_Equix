@@ -12,14 +12,11 @@ import type {
 export const dashboardNavItems: DashboardNavItem[] = [
   { id: "home", label: "Home", icon: "home" },
   { id: "courses", label: "Courses", icon: "courses" },
-  { id: "continue-learning", label: "Learn", icon: "learn" },
+  { id: "continue-learning", label: "Learning Path", icon: "learn" },
   { id: "weekly-goals", label: "Practice", icon: "practice" },
-  { id: "recommendations", label: "Challenges", icon: "challenges" },
-  { id: "ai-assistant", label: "AI Tutor", icon: "ai" },
-  { id: "leaderboard", label: "Leaderboard", icon: "leaderboard" },
+  { id: "recommendations", label: "Assessments", icon: "challenges" },
   { id: "achievements", label: "Achievements", icon: "achievements" },
   { id: "progress", label: "Profile", icon: "profile" },
-  { id: "weekly-goals", label: "Settings", icon: "settings" },
 ];
 
 export const dashboardStats: ProgressStat[] = [

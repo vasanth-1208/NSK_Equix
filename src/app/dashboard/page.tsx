@@ -14,7 +14,7 @@ export default function HomePage() {
         title="Welcome to EquiX"
         subtitle="Home"
         accent="from-blue-600 via-sky-500 to-cyan-400"
-        description="Use the shared navigation bar to move between your learning hub, courses, practice, challenges, AI Tutor, and progress pages."
+        description="Use the shared navigation bar to move between your learning hub, courses, practice, assessments, achievements, and progress pages."
         bullets={["Shared navigation", "Separate sub pages", "Light mode only"]}
         ctaLabel="Open courses"
         ctaHref="/courses"

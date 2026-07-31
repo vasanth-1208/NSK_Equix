@@ -1,7 +1,10 @@
 "use client";
 
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Bell, Flame, Search, Sparkles, TrendingUp } from "lucide-react";
 import { Button } from "../../../components/ui/Button";
+import { clearAuthSession } from "../../../lib/auth-session";
 import { cn } from "../../../lib/utils";
 
 interface TopBarProps {
@@ -11,6 +14,13 @@ interface TopBarProps {
 }
 
 export function TopBar({ searchQuery, onSearchQueryChange, onSearchFocus }: TopBarProps) {
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    await clearAuthSession();
+    router.push("/login");
+  };
+
   return (
     <header className="sticky top-0 z-30 border-b border-blue-100 bg-white/80 backdrop-blur-xl">
       <div className="flex items-center gap-3 px-4 py-4 sm:px-6 lg:px-8">
@@ -40,22 +50,31 @@ export function TopBar({ searchQuery, onSearchQueryChange, onSearchFocus }: TopB
           <Button variant="ghost" size="sm" className="rounded-2xl border border-blue-100 bg-white px-3 text-slate-600">
             <Bell className="h-4 w-4" />
           </Button>
-          <button
-            type="button"
-            className="flex items-center gap-3 rounded-2xl border border-blue-100 bg-white px-3 py-2 shadow-sm transition hover:border-blue-300 hover:bg-blue-50"
-            aria-label="Open profile menu"
-          >
-            <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-sky-400 text-sm font-bold text-white">
-              A
-            </span>
-            <div className="hidden text-left lg:block">
-              <p className="text-sm font-semibold text-slate-900">Aarav</p>
-              <p className="text-xs text-slate-500">Premium learner</p>
-            </div>
-          </button>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/profile"
+              className="flex items-center gap-3 rounded-2xl border border-blue-100 bg-white px-3 py-2 shadow-sm transition hover:border-blue-300 hover:bg-blue-50"
+              aria-label="Open profile page"
+            >
+              <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-sky-400 text-sm font-bold text-white">
+                V
+              </span>
+              <div className="hidden text-left lg:block">
+                <p className="text-sm font-semibold text-slate-900">Vasanth</p>
+                <p className="text-xs text-slate-500">Premium learner</p>
+              </div>
+            </Link>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="rounded-2xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-600 shadow-sm transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
+              aria-label="Log out"
+            >
+              Logout
+            </button>
+          </div>
         </div>
       </div>
     </header>
   );
 }
-

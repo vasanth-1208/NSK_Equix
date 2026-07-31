@@ -94,7 +94,7 @@ export function Card({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       onMouseEnter={handleMouseEnter}
-      className={cn("relative group w-full", className)}
+      className={cn("relative group w-full overflow-hidden rounded-[12.5px]", className)}
       style={{ perspective: 1000 }}
       {...props}
     >
@@ -105,7 +105,7 @@ export function Card({
           transformStyle: "preserve-3d",
         }}
         className={cn(
-          "w-full h-full rounded-2xl glass-panel text-slate-900 overflow-hidden p-6 transition-all duration-300 ease-out",
+          "w-full h-full glass-panel text-slate-900 overflow-hidden p-6 transition-all duration-300 ease-out",
           glowShadowMap[glowColor]
         )}
       >
@@ -124,7 +124,9 @@ export function Card({
         )}
 
         {/* Inner wrapper to protect content 3D placement */}
-        <div style={{ transform: "translateZ(30px)" }}>{children}</div>
+        <div className="h-full w-full" style={{ transform: "translateZ(30px)" }}>
+          {children}
+        </div>
       </motion.div>
     </div>
   );

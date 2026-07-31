@@ -4,7 +4,7 @@ export const courseNavItems: CourseNavItem[] = [
   { id: "home", label: "Home", icon: "home" },
   { id: "courses", label: "Courses", icon: "courses" },
   { id: "practice", label: "Practice", icon: "practice" },
-  { id: "challenges", label: "Challenges", icon: "challenges" },
+  { id: "challenges", label: "Assessments", icon: "challenges" },
   { id: "ai", label: "AI Tutor", icon: "ai" },
   { id: "achievements", label: "Achievements", icon: "achievements" },
   { id: "profile", label: "Profile", icon: "profile" },
@@ -210,4 +210,3 @@ export const recentlyUpdatedPaths: LearningPath[] = [
   { ...allPaths[4], updated: "2 days ago" },
   { ...allPaths[5], updated: "This week" },
 ];
-

@@ -11,11 +11,13 @@ import { Card } from "../../components/ui/Card";
 import { Heading } from "../../components/ui/Heading";
 import { Text } from "../../components/ui/Text";
 import { cn } from "../../lib/utils";
+import { createAuthSession } from "../../lib/auth-session";
 import { authModeConfig, authRoles } from "./constants";
 import type { AuthMode, AuthRoleId } from "./types";
 
 interface AuthPageProps {
   mode: AuthMode;
+  nextPath?: string;
 }
 
 function Field({
@@ -77,8 +79,9 @@ function AuthModeLink({
   );
 }
 
-export function AuthPage({ mode }: AuthPageProps) {
+export function AuthPage({ mode, nextPath = "/dashboard" }: AuthPageProps) {
   const [selectedRole, setSelectedRole] = useState<AuthRoleId>("student");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const router = useRouter();
   const modeConfig = authModeConfig[mode];
 
@@ -93,13 +96,31 @@ export function AuthPage({ mode }: AuthPageProps) {
     { href: "/forgot-password", label: "Forgot password", active: mode === "forgot-password" },
   ];
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (mode === "forgot-password") {
       router.push("/login?reset=sent");
       return;
     }
-    router.push("/dashboard");
+
+    const formData = new FormData(event.currentTarget);
+    setIsSubmitting(true);
+    const resolvedNextPath =
+      nextPath === "/dashboard" && selectedRole !== "student" ? "/coordinator/dashboard" : nextPath;
+
+    try {
+      await createAuthSession({
+        role: selectedRole,
+        mode,
+        email: String(formData.get("email") || ""),
+        name: String(formData.get("name") || ""),
+        nextPath: resolvedNextPath,
+      });
+
+      router.push(resolvedNextPath);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -120,12 +141,6 @@ export function AuthPage({ mode }: AuthPageProps) {
               <span className="font-display text-lg font-bold tracking-tight text-slate-900">
                 EquiX<span className="text-blue-600">.</span>
               </span>
-            </Link>
-            <Link
-              href="/dashboard"
-              className="rounded-full border border-blue-100 bg-white px-4 py-2 text-sm font-medium text-slate-600 transition hover:border-blue-300 hover:bg-blue-50 hover:text-slate-900"
-            >
-              Open dashboard
             </Link>
           </div>
 
@@ -336,8 +351,9 @@ export function AuthPage({ mode }: AuthPageProps) {
                   size="lg"
                   className="w-full justify-center"
                   glow
+                  disabled={isSubmitting}
                 >
-                  {modeConfig.submitLabel}
+                  {isSubmitting ? "Saving..." : modeConfig.submitLabel}
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </form>

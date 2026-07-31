@@ -25,7 +25,7 @@ export function WelcomeHero() {
 
           <div className="max-w-2xl space-y-4">
             <Heading level={1} variant="primary">
-              Good morning, Aarav.
+              Good morning, Vasanth.
             </Heading>
             <Text variant="lead" className="max-w-xl text-slate-600">
               Your learning path is ready. Continue where you left off, unlock today’s goal, and keep your momentum
@@ -66,4 +66,3 @@ export function WelcomeHero() {
     </Card>
   );
 }
-

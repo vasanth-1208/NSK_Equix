@@ -3,7 +3,7 @@ import { AppFrame } from "../../features/app-shell/AppFrame";
 import { RoutePage } from "../../features/app-shell/RoutePage";
 
 export const metadata: Metadata = {
-  title: "Learn | EquiX",
+  title: "Learning Path | EquiX",
   description: "Focus on guided learning paths inside EquiX.",
 };
 

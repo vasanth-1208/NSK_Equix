@@ -9,13 +9,10 @@ export interface AppNavItem {
 export const appNavItems: AppNavItem[] = [
   { id: "/dashboard", label: "Home", icon: "home" },
   { id: "/courses", label: "Courses", icon: "courses" },
-  { id: "/learn", label: "Learn", icon: "learn" },
+  { id: "/learn", label: "Learning Path", icon: "learn" },
   { id: "/practice", label: "Practice", icon: "practice" },
-  { id: "/challenges", label: "Challenges", icon: "challenges" },
-  { id: "/ai-tutor", label: "AI Tutor", icon: "ai" },
-  { id: "/leaderboard", label: "Leaderboard", icon: "leaderboard" },
+  { id: "/challenges", label: "Assessments", icon: "challenges" },
   { id: "/achievements", label: "Achievements", icon: "achievements" },
   { id: "/profile", label: "Profile", icon: "profile" },
   { id: "/settings", label: "Settings", icon: "settings" },
 ];
-
