@@ -47,7 +47,7 @@ export function DashboardShell() {
   const assistantRef = useRef<HTMLDivElement | null>(null);
   const router = useRouter();
 
-  const scrollToSection = useCallback((id: DashboardSectionId) => {
+  const scrollToSection = useCallback((id: string) => {
     if (id === "courses") {
       router.push("/courses");
       return;
@@ -82,7 +82,13 @@ export function DashboardShell() {
       </div>
 
       <div className="relative z-10 flex min-h-screen">
-        <Sidebar collapsed={collapsed} onToggle={() => setCollapsed((value) => !value)} onNavigate={scrollToSection} />
+        <Sidebar
+          collapsed={collapsed}
+          onToggle={() => setCollapsed((value) => !value)}
+          onNavigate={scrollToSection}
+          items={dashboardNavItems}
+          activeId="home"
+        />
 
         <div className="min-w-0 flex-1">
           <TopBar

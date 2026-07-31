@@ -104,7 +104,7 @@ export function Hero() {
               variant="outline"
               size="lg"
               className="w-full sm:w-auto"
-              onClick={() => router.push("/dashboard")}
+              onClick={() => router.push("/courses")}
             >
               View Curriculums
             </Button>

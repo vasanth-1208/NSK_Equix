@@ -22,6 +22,7 @@ import {
 
 const iconMap: Record<DashboardIconKey, LucideIcon> = {
   home: Calculator,
+  courses: Calculator,
   learn: Calculator,
   practice: Lightbulb,
   challenges: Sparkles,

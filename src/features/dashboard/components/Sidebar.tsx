@@ -29,8 +29,8 @@ import {
 interface SidebarProps {
   collapsed: boolean;
   onToggle: () => void;
-  onNavigate: (id: DashboardSectionId) => void;
-  items: { id: DashboardSectionId | string; label: string; icon: DashboardIconKey }[];
+  onNavigate: (id: string) => void;
+  items: { id: string; label: string; icon: DashboardIconKey }[];
   activeId: DashboardSectionId | string;
 }
 
@@ -95,7 +95,7 @@ export function Sidebar({ collapsed, onToggle, onNavigate, items, activeId }: Si
                 key={item.id}
                 type="button"
                 whileHover={{ x: collapsed ? 0 : 4 }}
-              onClick={() => onNavigate(item.id as DashboardSectionId)}
+              onClick={() => onNavigate(item.id)}
               className={cn(
                 "group flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left text-sm font-medium text-slate-600 transition hover:bg-blue-50 hover:text-slate-900",
                   item.id === activeId && "bg-blue-50 text-blue-700"

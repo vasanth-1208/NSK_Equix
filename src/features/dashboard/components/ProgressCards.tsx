@@ -14,6 +14,7 @@ import { usePrefersReducedMotion } from "../../../hooks/usePrefersReducedMotion"
 
 const iconMap: Record<DashboardIconKey, LucideIcon> = {
   home: Target,
+  courses: BookOpen,
   learn: BookOpen,
   practice: Target,
   challenges: Sparkles,
