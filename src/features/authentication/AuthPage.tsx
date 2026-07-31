@@ -11,13 +11,15 @@ import { Card } from "../../components/ui/Card";
 import { Heading } from "../../components/ui/Heading";
 import { Text } from "../../components/ui/Text";
 import { cn } from "../../lib/utils";
-import { createAuthSession } from "../../lib/auth-session";
+import { buildAuthHref, createAuthSession } from "../../lib/auth-session";
 import { authModeConfig, authRoles } from "./constants";
 import type { AuthMode, AuthRoleId } from "./types";
 
 interface AuthPageProps {
   mode: AuthMode;
   nextPath?: string;
+  initialRole?: AuthRoleId;
+  authPathPrefix: "/login" | "/signup";
 }
 
 function Field({
@@ -56,17 +58,18 @@ function Field({
 }
 
 function AuthModeLink({
-  href,
   active,
   children,
+  onClick,
 }: {
-  href: string;
   active: boolean;
   children: ReactNode;
+  onClick: () => void;
 }) {
   return (
-    <Link
-      href={href}
+    <button
+      type="button"
+      onClick={onClick}
       className={cn(
         "rounded-full px-4 py-2 text-sm font-medium transition",
         active
@@ -75,12 +78,12 @@ function AuthModeLink({
       )}
     >
       {children}
-    </Link>
+    </button>
   );
 }
 
-export function AuthPage({ mode, nextPath = "/dashboard" }: AuthPageProps) {
-  const [selectedRole, setSelectedRole] = useState<AuthRoleId>("student");
+export function AuthPage({ mode, nextPath = "/dashboard", initialRole = "student", authPathPrefix }: AuthPageProps) {
+  const [selectedRole, setSelectedRole] = useState<AuthRoleId>(initialRole);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const router = useRouter();
   const modeConfig = authModeConfig[mode];
@@ -91,22 +94,22 @@ export function AuthPage({ mode, nextPath = "/dashboard" }: AuthPageProps) {
   );
 
   const modeTabs = [
-    { href: "/login", label: "Login", active: mode === "login" },
-    { href: "/signup", label: "Sign up", active: mode === "signup" },
-    { href: "/forgot-password", label: "Forgot password", active: mode === "forgot-password" },
+    { href: buildAuthHref(`/login/${selectedRole}`, nextPath), label: "Login", active: mode === "login" },
+    { href: buildAuthHref(`/signup/${selectedRole}`, nextPath), label: "Sign up", active: mode === "signup" },
+    { href: buildAuthHref(`/forgot-password/${selectedRole}`, nextPath), label: "Forgot password", active: mode === "forgot-password" },
   ];
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (mode === "forgot-password") {
-      router.push("/login?reset=sent");
+      router.push(`/login/${selectedRole}?reset=sent`);
       return;
     }
 
     const formData = new FormData(event.currentTarget);
     setIsSubmitting(true);
     const resolvedNextPath =
-      nextPath === "/dashboard" && selectedRole !== "student" ? "/coordinator/dashboard" : nextPath;
+      nextPath === "/dashboard" && selectedRole !== "student" ? "/contributor/dashboard" : nextPath;
 
     try {
       await createAuthSession({
@@ -170,7 +173,7 @@ export function AuthPage({ mode, nextPath = "/dashboard" }: AuthPageProps) {
                   type="button"
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.99 }}
-                  onClick={() => setSelectedRole(role.id)}
+                  onClick={() => router.push(buildAuthHref(`${authPathPrefix}/${role.id}`, nextPath))}
                   className={cn(
                     "group rounded-3xl border p-5 text-left shadow-[0_16px_40px_rgba(37,99,235,0.06)] transition-all focus:outline-none focus:ring-4 focus:ring-blue-100",
                     active ? "border-blue-400 bg-white" : role.borderClass
@@ -245,7 +248,7 @@ export function AuthPage({ mode, nextPath = "/dashboard" }: AuthPageProps) {
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {modeTabs.map((tab) => (
-                    <AuthModeLink key={tab.href} href={tab.href} active={tab.active}>
+                    <AuthModeLink key={tab.href} active={tab.active} onClick={() => router.push(tab.href)}>
                       {tab.label}
                     </AuthModeLink>
                   ))}
@@ -325,7 +328,7 @@ export function AuthPage({ mode, nextPath = "/dashboard" }: AuthPageProps) {
                       />
                       Remember this device
                     </label>
-                    <Link href="/forgot-password" className="text-sm font-medium text-blue-600 hover:text-blue-700">
+                    <Link href={buildAuthHref(`/forgot-password/${selectedRole}`, nextPath)} className="text-sm font-medium text-blue-600 hover:text-blue-700">
                       Forgot password?
                     </Link>
                   </div>
@@ -406,7 +409,7 @@ export function AuthPage({ mode, nextPath = "/dashboard" }: AuthPageProps) {
                   {mode === "login" ? "Create one in seconds." : mode === "signup" ? "Go back to login." : "Return to sign in."}
                 </Text>
                 <Link
-                  href={mode === "login" ? "/signup" : "/login"}
+                  href={mode === "login" ? buildAuthHref(`/signup/${selectedRole}`, nextPath) : buildAuthHref(`/login/${selectedRole}`, nextPath)}
                   className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700"
                 >
                   {mode === "login" ? "Sign up" : "Login"}

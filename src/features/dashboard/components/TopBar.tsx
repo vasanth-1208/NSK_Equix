@@ -18,7 +18,7 @@ export function TopBar({ searchQuery, onSearchQueryChange, onSearchFocus }: TopB
 
   const handleLogout = async () => {
     await clearAuthSession();
-    router.push("/login");
+    router.push("/login/student");
   };
 
   return (

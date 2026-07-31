@@ -1,6 +1,6 @@
 export type AuthMode = "login" | "signup" | "forgot-password";
 
-export type AuthRoleId = "student" | "teacher" | "organization" | "administrator";
+export type AuthRoleId = "student" | "contributor" | "organization" | "administrator";
 
 export interface AuthRole {
   id: AuthRoleId;

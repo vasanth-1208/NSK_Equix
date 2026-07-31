@@ -13,7 +13,7 @@ import {
   User,
   Search,
 } from "lucide-react";
-import { coordinatorBrand } from "../constants";
+import { contributorBrand } from "../constants";
 import { clearAuthSession } from "../../../lib/auth-session";
 
 interface HeaderProps {
@@ -29,9 +29,9 @@ export function Header({ onMobileOpen }: HeaderProps) {
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const facultyInfo = {
-    name: coordinatorBrand.memberName,
-    role: coordinatorBrand.memberRole,
-    initials: coordinatorBrand.avatarInitial,
+    name: contributorBrand.memberName,
+    role: contributorBrand.memberRole,
+    initials: contributorBrand.avatarInitial,
     avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80",
   };
 
@@ -49,7 +49,7 @@ export function Header({ onMobileOpen }: HeaderProps) {
   const handleSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (searchQuery.trim()) {
-      router.push(`/coordinator/courses?search=${encodeURIComponent(searchQuery)}`);
+      router.push(`/contributor/courses?search=${encodeURIComponent(searchQuery)}`);
     }
   };
 
@@ -62,7 +62,7 @@ export function Header({ onMobileOpen }: HeaderProps) {
   const handleLogout = async () => {
     await clearAuthSession();
     setIsDropdownOpen(false);
-    router.push("/login");
+    router.push("/login/student");
   };
 
   return (
@@ -79,7 +79,7 @@ export function Header({ onMobileOpen }: HeaderProps) {
 
           <div className="min-w-0 space-y-0.5">
             <h1 className="text-[1.35rem] font-semibold leading-tight tracking-[-0.03em] text-slate-900 sm:text-[1.7rem]">
-              Welcome back to {coordinatorBrand.productName} {coordinatorBrand.dashboardName}
+              Welcome back to {contributorBrand.productName} {contributorBrand.dashboardName}
             </h1>
             <p className="max-w-4xl text-xs leading-relaxed text-slate-600 sm:text-sm">
               Manage courses, monitor student learning progress, upload question datasets, and analyze performance.
@@ -139,7 +139,7 @@ export function Header({ onMobileOpen }: HeaderProps) {
 
                 <div className="py-1">
                   <Link
-                    href="/coordinator/profile"
+                    href="/contributor/profile"
                     onClick={() => setIsDropdownOpen(false)}
                     className="flex w-full items-center gap-2.5 px-4 py-2 text-xs font-semibold text-[#374151] transition-colors hover:bg-blue-50/70 hover:text-[#2563EB]"
                   >
@@ -148,7 +148,7 @@ export function Header({ onMobileOpen }: HeaderProps) {
                   </Link>
 
                   <Link
-                    href="/coordinator/settings"
+                    href="/contributor/settings"
                     onClick={() => setIsDropdownOpen(false)}
                     className="flex w-full items-center gap-2.5 px-4 py-2 text-xs font-semibold text-[#374151] transition-colors hover:bg-blue-50/70 hover:text-[#2563EB]"
                   >

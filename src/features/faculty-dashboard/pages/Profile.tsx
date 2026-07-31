@@ -19,7 +19,7 @@ export const Profile: React.FC = () => {
           <User className="w-6 h-6 text-[#2563EB]" /> EquiX Profile & Credentials
         </h1>
         <p className="text-[#374151] text-xs sm:text-sm mt-0.5">
-          Manage your coordinator credentials and personal details.
+          Manage your contributor credentials and personal details.
         </p>
       </div>
 

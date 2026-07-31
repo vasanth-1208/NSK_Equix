@@ -1,8 +1,8 @@
-export const coordinatorBrand = {
+export const contributorBrand = {
   productName: "EquiX",
-  dashboardName: "Coordinator Dashboard",
+  dashboardName: "Contributor Dashboard",
   memberName: "Shobika",
-  memberRole: "Coordinator",
+  memberRole: "Contributor",
   avatarInitial: "S",
   studentName: "Vasanth",
   adminName: "Balakumar",

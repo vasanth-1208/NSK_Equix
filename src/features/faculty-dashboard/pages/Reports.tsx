@@ -34,7 +34,7 @@ export const Reports: React.FC<ReportsProps> = ({ students }) => {
   const handleExportPDF = () => {
     const doc = new jsPDF();
     doc.setFontSize(16);
-    doc.text("EquiX Educational Platform - Coordinator Performance Report", 14, 20);
+    doc.text("EquiX Educational Platform - Contributor Performance Report", 14, 20);
     doc.setFontSize(10);
     doc.text(`Generated on: ${new Date().toLocaleString()}`, 14, 28);
     doc.text(`Total Students Evaluated: ${students.length}`, 14, 36);
@@ -45,7 +45,7 @@ export const Reports: React.FC<ReportsProps> = ({ students }) => {
       y += 8;
     });
 
-    doc.save("EquiX_Coordinator_Report.pdf");
+    doc.save("EquiX_Contributor_Report.pdf");
     setExportMessage("PDF Document generated successfully!");
     setTimeout(() => setExportMessage(null), 3000);
   };
@@ -62,7 +62,7 @@ export const Reports: React.FC<ReportsProps> = ({ students }) => {
             <FileSpreadsheet className="w-6 h-6 text-[#2563EB]" /> EquiX Reports & Export
           </h1>
           <p className="text-[#374151] text-xs sm:text-sm mt-0.5">
-            Generate formal student, course, and coordinator performance reports with instant CSV, Excel, PDF export, or Print mode.
+            Generate formal student, course, and contributor performance reports with instant CSV, Excel, PDF export, or Print mode.
           </p>
         </div>
 
@@ -98,7 +98,7 @@ export const Reports: React.FC<ReportsProps> = ({ students }) => {
         <div className="border-b border-slate-200 pb-4 flex justify-between items-center">
           <div>
             <h2 className="text-xl font-extrabold text-slate-900">EquiX Assessment Performance Report</h2>
-            <p className="text-xs text-slate-600">Coordinator: Shobika • Academic Term 2026</p>
+            <p className="text-xs text-slate-600">Contributor: Shobika • Academic Term 2026</p>
           </div>
           <span className="px-3 py-1 bg-blue-50 text-[#2563EB] text-xs font-bold rounded-full border border-blue-200">
             Official Record

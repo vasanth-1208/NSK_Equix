@@ -135,13 +135,13 @@ export function Navbar() {
 
             {/* Action buttons */}
             <Link
-              href="/login"
+              href="/login/student"
               className="rounded-xl border border-transparent px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-blue-100 hover:bg-blue-50 hover:text-slate-900"
             >
               Login
             </Link>
             <Link
-              href="/signup"
+              href="/signup/student"
               className="inline-flex items-center justify-center rounded-xl bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-lg shadow-blue-500/20 transition hover:bg-blue-500"
             >
               Get Started

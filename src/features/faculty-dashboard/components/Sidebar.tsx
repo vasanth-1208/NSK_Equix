@@ -18,7 +18,7 @@ import {
   User,
   Users,
 } from "lucide-react";
-import { coordinatorBrand } from "../constants";
+import { contributorBrand } from "../constants";
 
 interface SidebarProps {
   isCollapsed: boolean;
@@ -28,15 +28,15 @@ interface SidebarProps {
 }
 
 const navItems = [
-  { name: "Dashboard", path: "/coordinator/dashboard", icon: LayoutDashboard },
-  { name: "Courses", path: "/coordinator/courses", icon: BookOpen },
-  { name: "Question Datasets", path: "/coordinator/datasets", icon: Database },
-  { name: "Students", path: "/coordinator/students", icon: Users },
-  { name: "Analytics", path: "/coordinator/analytics", icon: BarChart3 },
-  { name: "Leaderboard", path: "/coordinator/leaderboard", icon: Trophy },
-  { name: "Reports", path: "/coordinator/reports", icon: FileText },
-  { name: "Settings", path: "/coordinator/settings", icon: Settings },
-  { name: "Profile", path: "/coordinator/profile", icon: User },
+  { name: "Dashboard", path: "/contributor/dashboard", icon: LayoutDashboard },
+  { name: "Courses", path: "/contributor/courses", icon: BookOpen },
+  { name: "Question Datasets", path: "/contributor/datasets", icon: Database },
+  { name: "Students", path: "/contributor/students", icon: Users },
+  { name: "Analytics", path: "/contributor/analytics", icon: BarChart3 },
+  { name: "Leaderboard", path: "/contributor/leaderboard", icon: Trophy },
+  { name: "Reports", path: "/contributor/reports", icon: FileText },
+  { name: "Settings", path: "/contributor/settings", icon: Settings },
+  { name: "Profile", path: "/contributor/profile", icon: User },
 ];
 
 export function Sidebar({
@@ -61,16 +61,16 @@ export function Sidebar({
       >
         <div className="flex min-h-0 flex-1 flex-col space-y-6 p-4">
           <div className={`flex items-center gap-3 rounded-[12.5px] border border-blue-100 bg-white p-3 shadow-sm ${isCollapsed ? "justify-center" : ""}`}>
-            <Link href="/coordinator/dashboard" className="flex items-center gap-3 overflow-hidden">
+            <Link href="/contributor/dashboard" className="flex items-center gap-3 overflow-hidden">
               <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-[12.5px] bg-gradient-to-br from-blue-600 to-sky-400 text-white shadow-lg shadow-blue-500/20">
                 <span className="font-display text-lg font-black">E</span>
               </div>
               {!isCollapsed && (
                 <div>
                   <p className="text-sm font-semibold text-slate-900">
-                    {coordinatorBrand.productName}
+                    {contributorBrand.productName}
                   </p>
-                  <p className="text-xs text-slate-500">{coordinatorBrand.dashboardName}</p>
+                  <p className="text-xs text-slate-500">{contributorBrand.dashboardName}</p>
                 </div>
               )}
             </Link>

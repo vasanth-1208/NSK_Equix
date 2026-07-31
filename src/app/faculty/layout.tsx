@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
-import { CoordinatorDashboardProvider } from "../../features/coordinator-dashboard/CoordinatorDashboardProvider";
-import { CoordinatorDashboardShell } from "../../features/coordinator-dashboard/CoordinatorDashboardShell";
+import { ContributorDashboardProvider } from "../../features/contributor-dashboard/ContributorDashboardProvider";
+import { ContributorDashboardShell } from "../../features/contributor-dashboard/ContributorDashboardShell";
 
-export default function CoordinatorLayout({ children }: { children: ReactNode }) {
+export default function ContributorLayout({ children }: { children: ReactNode }) {
   return (
-    <CoordinatorDashboardProvider>
-      <CoordinatorDashboardShell>{children}</CoordinatorDashboardShell>
-    </CoordinatorDashboardProvider>
+    <ContributorDashboardProvider>
+      <ContributorDashboardShell>{children}</ContributorDashboardShell>
+    </ContributorDashboardProvider>
   );
 }

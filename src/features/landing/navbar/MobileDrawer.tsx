@@ -158,14 +158,14 @@ export function MobileDrawer({ navLinks, onScrollTo }: MobileDrawerProps) {
 
               <div className="flex flex-col gap-2 mt-2">
                 <Link
-                  href="/login"
+                  href="/login/student"
                   className="w-full rounded-xl border border-blue-100 bg-white px-4 py-3 text-center font-medium text-slate-700 transition hover:border-blue-200 hover:bg-blue-50"
                   onClick={() => setOpen(false)}
                 >
                   Login
                 </Link>
                 <Link
-                  href="/signup"
+                  href="/signup/student"
                   className="w-full rounded-xl bg-blue-600 px-4 py-3 text-center font-medium text-white shadow-lg shadow-blue-500/20 transition hover:bg-blue-500"
                   onClick={() => setOpen(false)}
                 >

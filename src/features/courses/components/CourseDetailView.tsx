@@ -123,7 +123,7 @@ export function CourseDetailView({ detail }: { detail: CourseDetail }) {
 
           <div className="ml-auto flex items-center gap-3">
             <Link
-              href={buildAuthHref("/signup", `/courses/${detail.slug}`)}
+              href={buildAuthHref("/signup/student", `/courses/${detail.slug}`)}
               className="rounded-full border border-transparent bg-gradient-to-r from-blue-600 to-sky-500 px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(37,99,235,0.22)] transition hover:shadow-[0_14px_36px_rgba(37,99,235,0.28)]"
             >
               Start trial
@@ -345,7 +345,7 @@ export function CourseDetailView({ detail }: { detail: CourseDetail }) {
                   <div className="mt-1 text-sm text-slate-500">Selected from {activeLevel.title}</div>
                   <div className="mt-5">
                     <Link
-                      href={buildAuthHref("/signup", `/courses/${detail.slug}?lesson=${encodeURIComponent(activeLesson)}`)}
+                      href={buildAuthHref("/signup/student", `/courses/${detail.slug}?lesson=${encodeURIComponent(activeLesson)}`)}
                       className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(37,99,235,0.22)] transition hover:bg-blue-700"
                     >
                       Start

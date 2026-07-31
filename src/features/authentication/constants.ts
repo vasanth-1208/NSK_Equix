@@ -12,14 +12,14 @@ export const authRoles: AuthRole[] = [
     bullets: ["Interactive practice", "Saved progress", "Instant feedback"],
   },
   {
-    id: "teacher",
-    name: "Teacher",
-    tagline: "Teach with clarity",
+    id: "contributor",
+    name: "Contributor",
+    tagline: "Contribute with clarity",
     description: "Create experiences that help every learner visualize abstract concepts faster.",
     accent: "from-sky-600 to-cyan-400",
     borderClass: "border-sky-200 bg-sky-50/70",
     badgeClass: "bg-sky-100 text-sky-700 border-sky-200",
-    bullets: ["Classroom dashboards", "Shared assignments", "Learner insights"],
+    bullets: ["Contributor dashboards", "Shared assignments", "Learner insights"],
   },
   {
     id: "organization",

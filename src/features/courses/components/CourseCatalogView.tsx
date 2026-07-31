@@ -28,7 +28,7 @@ export function CourseCatalogView({ catalog }: { catalog: CourseCatalogDocument 
             </div>
 
             <div className="flex flex-wrap gap-3">
-              <Link href={buildAuthHref("/signup", "/courses")} className="w-full sm:w-auto">
+              <Link href={buildAuthHref("/signup/student", "/courses")} className="w-full sm:w-auto">
                 <Button variant="primary" glow className="w-full justify-center">
                   Start trial
                   <ArrowRight className="h-4 w-4" />
