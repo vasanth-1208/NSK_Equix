@@ -1,0 +1,61 @@
+"use client";
+
+import { Bell, Flame, Search, Sparkles, TrendingUp } from "lucide-react";
+import { Button } from "../../../components/ui/Button";
+import { cn } from "../../../lib/utils";
+
+interface TopBarProps {
+  searchQuery: string;
+  onSearchQueryChange: (query: string) => void;
+  onSearchFocus: () => void;
+}
+
+export function TopBar({ searchQuery, onSearchQueryChange, onSearchFocus }: TopBarProps) {
+  return (
+    <header className="sticky top-0 z-30 border-b border-blue-100 bg-white/80 backdrop-blur-xl">
+      <div className="flex items-center gap-3 px-4 py-4 sm:px-6 lg:px-8">
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-3 rounded-2xl border border-blue-100 bg-white px-4 py-3 shadow-sm">
+            <Search className="h-4 w-4 text-blue-500" />
+            <input
+              value={searchQuery}
+              onChange={(event) => onSearchQueryChange(event.target.value)}
+              onFocus={onSearchFocus}
+              placeholder="Search course, topic, or skill"
+              aria-label="Search the dashboard"
+              className="w-full bg-transparent text-sm text-slate-900 placeholder:text-slate-400 outline-none"
+            />
+          </div>
+        </div>
+
+        <div className="hidden items-center gap-3 md:flex">
+          <div className="flex items-center gap-2 rounded-2xl border border-blue-100 bg-blue-50 px-3 py-2 text-sm font-medium text-slate-700">
+            <Flame className="h-4 w-4 text-orange-500" />
+            18 day streak
+          </div>
+          <div className="flex items-center gap-2 rounded-2xl border border-blue-100 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm">
+            <Sparkles className="h-4 w-4 text-blue-500" />
+            1,240 XP
+          </div>
+          <Button variant="ghost" size="sm" className="rounded-2xl border border-blue-100 bg-white px-3 text-slate-600">
+            <Bell className="h-4 w-4" />
+          </Button>
+          <button
+            type="button"
+            className="flex items-center gap-3 rounded-2xl border border-blue-100 bg-white px-3 py-2 shadow-sm transition hover:border-blue-300 hover:bg-blue-50"
+            aria-label="Open profile menu"
+          >
+            <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-sky-400 text-sm font-bold text-white">
+              A
+            </span>
+            <div className="hidden text-left lg:block">
+              <p className="text-sm font-semibold text-slate-900">Aarav</p>
+              <p className="text-xs text-slate-500">Premium learner</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}
+
