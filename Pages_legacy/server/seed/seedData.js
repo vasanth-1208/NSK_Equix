@@ -620,7 +620,7 @@ export const initialDataset = {
       author: "Srinivasa Ramanujan",
       country: "India",
       era: "1887–1920",
-      portrait: "https://upload.wikimedia.org/wikipedia/commons/c/c1/Srinivasa_Ramanujan_-_Calculus_Formula.jpg",
+      portrait: "/portraits/srinivasa-ramanujan.jpg",
       quote: "An equation for me has no meaning unless it expresses a thought of God.",
       bio: "Indian mathematical genius who made extraordinary contributions to mathematical analysis, number theory, infinite series, and continued fractions without formal training."
     },
@@ -629,7 +629,7 @@ export const initialDataset = {
       author: "Carl Friedrich Gauss",
       country: "Germany",
       era: "1777–1855",
-      portrait: "https://upload.wikimedia.org/wikipedia/commons/9/9b/Carl_Friedrich_Gauss.jpg",
+      portrait: "/portraits/carl-friedrich-gauss.jpg",
       quote: "Mathematics is the queen of the sciences, and number theory is the queen of mathematics.",
       bio: "Known as the Prince of Mathematicians, Gauss made foundational contributions to number theory, statistics, analysis, differential geometry, and magnetism."
     },
@@ -638,7 +638,7 @@ export const initialDataset = {
       author: "Leonhard Euler",
       country: "Switzerland",
       era: "1707–1783",
-      portrait: "https://upload.wikimedia.org/wikipedia/commons/6/60/Leonhard_Euler_2.jpg",
+      portrait: "/portraits/leonhard-euler.jpg",
       quote: "For since the fabric of the universe is most perfect, nothing takes place in which some rule of maximum or minimum does not appear.",
       bio: "One of the greatest mathematicians in history, responsible for graph theory, topology, modern mathematical notation (e, i, f(x), ∑, π), and calculus theorems."
     },
@@ -647,7 +647,7 @@ export const initialDataset = {
       author: "Aryabhata",
       country: "India",
       era: "476–550 CE",
-      portrait: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80",
+      portrait: "/portraits/aryabhata.jpg",
       quote: "By diving deep into the ocean of astronomical calculations, I discovered the jewel of knowledge.",
       bio: "Pioneering Indian mathematician and astronomer who introduced zero, place value system, trigonometric sine approximation, and earth's rotation calculation."
     },
@@ -656,7 +656,7 @@ export const initialDataset = {
       author: "Ada Lovelace",
       country: "United Kingdom",
       era: "1815–1852",
-      portrait: "https://upload.wikimedia.org/wikipedia/commons/a/a4/Ada_Lovelace_portrait.jpg",
+      portrait: "/portraits/ada-lovelace.jpg",
       quote: "That brain of mine is something more than merely mortal; as time will show.",
       bio: "First computer programmer in history, who recognized that Charles Babbage's Analytical Engine could process mathematical algorithm symbols beyond mere numbers."
     },
@@ -665,7 +665,7 @@ export const initialDataset = {
       author: "Alan Turing",
       country: "United Kingdom",
       era: "1912–1954",
-      portrait: "https://upload.wikimedia.org/wikipedia/commons/a/a1/Alan_Turing_AIL_signed_portrait.jpg",
+      portrait: "/portraits/alan-turing.jpg",
       quote: "We can only see a short distance ahead, but we can see plenty there that needs to be done.",
       bio: "Father of theoretical computer science and AI, who formalized the Turing Machine, broke Enigma ciphers, and explored mathematical biology."
     }
@@ -678,7 +678,7 @@ export const initialDataset = {
       country: "India",
       era: "1887–1920",
       contribution: "Discovered over 3,900 identities, mock theta functions, Ramanujan prime, and partition formulas.",
-      portrait: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
+      portrait: "/portraits/srinivasa-ramanujan.jpg",
       famousWork: "Modular Equations & Infinite Series for π"
     },
     {
@@ -687,7 +687,7 @@ export const initialDataset = {
       country: "Germany",
       era: "1777–1855",
       contribution: "Gaussian Distribution, Prime Number Theorem, Disquisitiones Arithmeticae, Modular Arithmetic.",
-      portrait: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
+      portrait: "/portraits/carl-friedrich-gauss.jpg",
       famousWork: "Normal Distribution Curve & Non-Euclidean Geometry"
     },
     {
@@ -696,7 +696,7 @@ export const initialDataset = {
       country: "Switzerland",
       era: "1707–1783",
       contribution: "Euler's Formula, Bridges of Königsberg (Graph Theory), Polyhedral Formula V-E+F=2.",
-      portrait: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=800&q=80",
+      portrait: "/portraits/leonhard-euler.jpg",
       famousWork: "Euler-Lagrange Equation & Mathematical Analysis"
     },
     {
@@ -705,7 +705,7 @@ export const initialDataset = {
       country: "Greece",
       era: "300 BCE",
       contribution: "Father of Geometry, author of 'Elements', axiomatic geometric deductive system.",
-      portrait: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+      portrait: "/portraits/euclid-of-alexandria.jpg",
       famousWork: "Euclidean Geometry & Prime Infinitude Proof"
     },
     {
@@ -714,7 +714,7 @@ export const initialDataset = {
       country: "India",
       era: "476–550 CE",
       contribution: "Created Aryabhatiya, calculated π to 4 decimal places, introduced zero concept & sine tables.",
-      portrait: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80",
+      portrait: "/portraits/aryabhata.jpg",
       famousWork: "Trigonometric Sine Tables & Planetary Spheres"
     },
     {
@@ -723,7 +723,7 @@ export const initialDataset = {
       country: "Hungary / USA",
       era: "1903–1957",
       contribution: "Game Theory, Minimax Theorem, Von Neumann Architecture, Quantum Logic foundations.",
-      portrait: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80",
+      portrait: "/portraits/john-von-neumann.jpg",
       famousWork: "Theory of Games & Operator Algebras"
     }
   ],
@@ -787,7 +787,7 @@ export const initialDataset = {
       id: "t-1",
       name: "Ananya Rao",
       role: "MIT Mathematics Undergraduate",
-      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+      avatar: "/portraits/euclid-of-alexandria.jpg",
       rating: 5,
       courseCompleted: "Calculus III & Multivariable Calculus",
       feedback: "EquiX changed how I visualize math. The 3D vector surface graphs helped me ace my vector calculus exams effortlessly!"
@@ -796,7 +796,7 @@ export const initialDataset = {
       id: "t-2",
       name: "Marcus Vance",
       role: "AI Research Engineer",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
+      avatar: "/portraits/john-von-neumann.jpg",
       rating: 5,
       courseCompleted: "Linear Algebra & Quantum State Vectors",
       feedback: "The interactive matrix eigenspace visualizers gave me a deep intuition for singular value decomposition in machine learning."
@@ -805,7 +805,7 @@ export const initialDataset = {
       id: "t-3",
       name: "Meera Iyer",
       role: "High School Olympiad Competitor",
-      avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80",
+      avatar: "/portraits/aryabhata.jpg",
       rating: 5,
       courseCompleted: "Discrete Mathematics & Graph Theory",
       feedback: "From Euler paths to graph colorings, EquiX's step-by-step gamified proof engine is unmatched!"
@@ -823,7 +823,7 @@ export const initialDataset = {
       xp: 14850,
       nextLevelXp: 18000,
       level: 14,
-      avatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=500&q=80",
+      avatar: "/portraits/srinivasa-ramanujan.jpg",
       coursesEnrolled: 8,
       coursesCompleted: 6
     },
@@ -921,11 +921,11 @@ export const initialDataset = {
       { id: "b-12", title: "Fields Medalist Track", icon: "Crown", category: "Special", desc: "Reach Level 20 & 30,000 XP in Pure Mathematics.", dateEarned: "Locked", rarity: "Mythic", status: "locked" }
     ],
     leaderboard: [
-      { rank: 1, name: "Meera Iyer", country: "Estonia", xp: 18450, streak: 94, avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80" },
-      { rank: 2, name: "Rahul Verma", country: "South Korea", xp: 17200, streak: 61, avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" },
-      { rank: 3, name: "Aarav Sharma", country: "India", xp: 15900, streak: 53, avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80" },
-      { rank: 4, name: "Vasanth (You)", country: "USA", xp: 14850, streak: 42, isUser: true, avatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=200&q=80" },
-      { rank: 5, name: "Ananya Rao", country: "Canada", xp: 13950, streak: 38, avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" }
+      { rank: 1, name: "Meera Iyer", country: "Estonia", xp: 18450, streak: 94, avatar: "/portraits/aryabhata.jpg" },
+      { rank: 2, name: "Rahul Verma", country: "South Korea", xp: 17200, streak: 61, avatar: "/portraits/john-von-neumann.jpg" },
+      { rank: 3, name: "Aarav Sharma", country: "India", xp: 15900, streak: 53, avatar: "/portraits/carl-friedrich-gauss.jpg" },
+      { rank: 4, name: "Vasanth (You)", country: "USA", xp: 14850, streak: 42, isUser: true, avatar: "/portraits/srinivasa-ramanujan.jpg" },
+      { rank: 5, name: "Ananya Rao", country: "Canada", xp: 13950, streak: 38, avatar: "/portraits/euclid-of-alexandria.jpg" }
     ],
     analytics: {
       weeklyHours: [

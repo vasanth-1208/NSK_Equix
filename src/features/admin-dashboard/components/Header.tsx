@@ -60,7 +60,7 @@ export function Header({ onMobileOpen }: HeaderProps) {
   const handleLogout = async () => {
     await clearAuthSession();
     setIsDropdownOpen(false);
-    router.push("/login/administrator");
+    router.push("/login/student");
   };
 
   return (

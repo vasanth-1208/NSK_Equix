@@ -1,24 +1,18 @@
 import type { Metadata } from "next";
-import { AppFrame } from "../../features/app-shell/AppFrame";
-import { RoutePage } from "../../features/app-shell/RoutePage";
 
 export const metadata: Metadata = {
-  title: "Assessments | EquiX",
-  description: "Assessment mode for deeper problem solving.",
+  title: "Challenges | EquiX",
+  description: "Interactive EquiX challenges loaded from the assessment module bundle.",
 };
 
 export default function ChallengesPage() {
   return (
-    <AppFrame>
-      <RoutePage
-        title="Take on assessments that build real momentum"
-        subtitle="Assessment Mode"
-        accent="from-cyan-600 via-sky-500 to-blue-500"
-        description="Try mixed question sets, unlock harder tracks, and keep progressing with visible milestones and rewards."
-        bullets={["Timed sets", "Mixed difficulty", "Milestone rewards"]}
-        ctaLabel="Open practice"
-        ctaHref="/practice"
+    <main className="h-screen w-full overflow-hidden bg-[#0B0F19]">
+      <iframe
+        src="/assessment-app/index.html"
+        title="EquiX Challenges"
+        className="h-full w-full border-0"
       />
-    </AppFrame>
+    </main>
   );
 }

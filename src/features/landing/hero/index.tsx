@@ -10,7 +10,7 @@ import { Heading } from "../../../components/ui/Heading";
 import { Text } from "../../../components/ui/Text";
 import { Card } from "../../../components/ui/Card";
 import { Badge } from "../../../components/ui/Badge";
-import { ArrowRight, Sparkles, Trophy, Users } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import {
   heroContainer,
   heroText,
@@ -26,6 +26,12 @@ const Scene = dynamic(() => import("../../../canvas/Scene"), {
 
 export function Hero() {
   const router = useRouter();
+  const portraitStrip = [
+    { src: "/portraits/ada-lovelace.jpg", alt: "Ada Lovelace" },
+    { src: "/portraits/alan-turing.jpg", alt: "Alan Turing" },
+    { src: "/portraits/aryabhata.jpg", alt: "Aryabhata" },
+    { src: "/portraits/srinivasa-ramanujan.jpg", alt: "Srinivasa Ramanujan" },
+  ];
 
   const handleScrollToDemo = () => {
     const el = document.getElementById("interactive-demo");
@@ -77,7 +83,7 @@ export function Hero() {
 
           <motion.div variants={heroText}>
             <Heading level={1} variant="secondary" className="max-w-2xl font-extrabold tracking-tight">
-              Understand Math, Don't Just Memorize.
+              Understand Math, Don&apos;t Just Memorize.
             </Heading>
           </motion.div>
 
@@ -231,6 +237,18 @@ export function Hero() {
                 <Badge variant="secondary" className="font-mono text-[9px] font-bold">
                   Constructive
                 </Badge>
+              </div>
+
+              <div className="grid grid-cols-4 gap-2 pt-1">
+                {portraitStrip.map((portrait) => (
+                  <div key={portrait.alt} className="rounded-xl border border-blue-100 bg-white p-1.5 shadow-sm">
+                    <img
+                      src={portrait.src}
+                      alt={portrait.alt}
+                      className="h-16 w-full rounded-lg object-cover"
+                    />
+                  </div>
+                ))}
               </div>
             </div>
           </Card>

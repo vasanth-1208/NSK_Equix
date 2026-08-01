@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Bell, Flame, Search, Sparkles, TrendingUp } from "lucide-react";
+import { Bell, Flame, Search, Sparkles } from "lucide-react";
 import { Button } from "../../../components/ui/Button";
 import { clearAuthSession } from "../../../lib/auth-session";
-import { cn } from "../../../lib/utils";
+import { seedUserProgress, subscribeUserProgress } from "../../../lib/user-progress";
+import { useEffect, useState } from "react";
 
 interface TopBarProps {
   searchQuery: string;
@@ -15,6 +16,13 @@ interface TopBarProps {
 
 export function TopBar({ searchQuery, onSearchQueryChange, onSearchFocus }: TopBarProps) {
   const router = useRouter();
+  const [progress, setProgress] = useState(() => seedUserProgress());
+
+  useEffect(() => {
+    return subscribeUserProgress(() => {
+      setProgress(seedUserProgress());
+    });
+  }, []);
 
   const handleLogout = async () => {
     await clearAuthSession();
@@ -41,11 +49,11 @@ export function TopBar({ searchQuery, onSearchQueryChange, onSearchFocus }: TopB
         <div className="hidden items-center gap-3 md:flex">
           <div className="flex items-center gap-2 rounded-2xl border border-blue-100 bg-blue-50 px-3 py-2 text-sm font-medium text-slate-700">
             <Flame className="h-4 w-4 text-orange-500" />
-            18 day streak
+            {progress.streakDays} day streak
           </div>
           <div className="flex items-center gap-2 rounded-2xl border border-blue-100 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm">
             <Sparkles className="h-4 w-4 text-blue-500" />
-            1,240 XP
+            {progress.xp.toLocaleString()} XP
           </div>
           <Button variant="ghost" size="sm" className="rounded-2xl border border-blue-100 bg-white px-3 text-slate-600">
             <Bell className="h-4 w-4" />

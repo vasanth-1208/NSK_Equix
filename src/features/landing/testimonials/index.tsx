@@ -18,6 +18,7 @@ interface Testimonial {
   quote: string;
   rating: number;
   initials: string;
+  portrait: string;
 }
 
 export function Testimonials() {
@@ -36,6 +37,7 @@ export function Testimonials() {
       quote: "EquiX is the biggest breakthrough in math pedagogy I've seen in a decade. Being able to visualize and tweak vector fields in real-time builds visual intuition instantly. Students are actually understanding calculus concepts.",
       rating: 5,
       initials: "SJ",
+      portrait: "/portraits/carl-friedrich-gauss.jpg",
     },
     {
       id: 2,
@@ -45,6 +47,7 @@ export function Testimonials() {
       quote: "The harmonics builder tab is brilliant. I wired it to our sound system and students could hear constructive wave interference as they drags the harmonic coefficients. Tactics-based learning is the future of STEM.",
       rating: 5,
       initials: "DC",
+      portrait: "/portraits/leonhard-euler.jpg",
     },
     {
       id: 3,
@@ -54,6 +57,7 @@ export function Testimonials() {
       quote: "The Boolean Logic sandbox made electrical engineering gate pathways finally click for me. I love that I can search lessons with CMD+K, play micro-sound clicks, and tweak inputs. It's incredibly polished UI/UX.",
       rating: 5,
       initials: "ET",
+      portrait: "/portraits/alan-turing.jpg",
     },
   ];
 
@@ -140,14 +144,16 @@ export function Testimonials() {
 
                     {/* Quote text */}
                     <Text variant="lead" className="text-slate-700 font-display italic text-base leading-relaxed">
-                      "{current.quote}"
+                      &ldquo;{current.quote}&rdquo;
                     </Text>
 
                     {/* User profile */}
                     <div className="flex items-center gap-4 pt-4 border-t border-blue-100">
-                      <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-blue-500 to-sky-400 flex items-center justify-center font-display font-bold text-white text-sm">
-                        {current.initials}
-                      </div>
+                      <img
+                        src={current.portrait}
+                        alt={current.name}
+                        className="w-12 h-12 rounded-full object-cover border-2 border-blue-100 shadow-sm"
+                      />
                       <div>
                         <Heading level={4} className="text-sm font-bold text-slate-900">
                           {current.name}

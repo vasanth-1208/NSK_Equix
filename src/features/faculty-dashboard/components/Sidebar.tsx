@@ -13,7 +13,6 @@ import {
   FileText,
   LayoutDashboard,
   Settings,
-  Sparkles,
   Trophy,
   User,
   Users,
