@@ -187,7 +187,7 @@ export function Pricing() {
                     isMagnetic={plan.popular}
                     glow={plan.popular}
                     className="w-full justify-center text-xs py-3"
-                    onClick={() => router.push(plan.popular ? "/signup" : "/dashboard")}
+                    onClick={() => router.push("/courses")}
                   >
                     {plan.cta}
                   </Button>

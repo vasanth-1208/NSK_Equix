@@ -6,3 +6,5 @@ export function slugifyCourseTitle(title: string) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 }
+
+export const slugifyLessonTitle = slugifyCourseTitle;

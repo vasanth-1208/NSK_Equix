@@ -28,7 +28,7 @@ export default function UserManagementView() {
       {/* Header */}
       <div className="card-eq p-5">
         <h2 className="text-lg font-extrabold text-gray-900">User Access Control & Permissions Matrix</h2>
-        <p className="text-xs text-gray-500">Manage fine-grained Create, Read, Update, Delete (CRUD) security permissions across Super Admin, Admin, Faculty, and Student roles.</p>
+        <p className="text-xs text-gray-500">Manage fine-grained Create, Read, Update, Delete (CRUD) security permissions across Admin, Faculty, and Student roles.</p>
       </div>
 
       {/* Roles Cards */}

@@ -19,6 +19,22 @@ export function buildAuthHref(pathname: string, nextPath: string) {
   return `${pathname}?${searchParams.toString()}`;
 }
 
+export function resolveDashboardPath(role: AuthRoleId, nextPath = "/dashboard") {
+  if (nextPath !== "/dashboard") {
+    return nextPath;
+  }
+
+  if (role === "contributor") {
+    return "/contributor/dashboard";
+  }
+
+  if (role === "administrator") {
+    return "/admin/dashboard";
+  }
+
+  return nextPath;
+}
+
 export async function createAuthSession(
   session: Omit<AuthSession, "sessionId" | "createdAt" | "updatedAt">
 ): Promise<AuthSession> {

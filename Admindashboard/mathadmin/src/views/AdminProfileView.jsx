@@ -9,21 +9,21 @@ export default function AdminProfileView() {
       <div className="card-eq p-6 flex flex-col md:flex-row items-center gap-6">
         <img 
           src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=250&auto=format&fit=crop&q=80" 
-          alt="Alex Mercer" 
+          alt="Bala" 
           className="w-24 h-24 rounded-3xl object-cover border-4 border-blue-600 shadow-xl"
         />
 
         <div className="flex-1 text-center md:text-left">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-2">
             <div>
-              <h2 className="text-2xl font-black text-gray-900">Alex Mercer</h2>
-              <p className="text-xs font-bold text-blue-600">Super Administrator • System Architect</p>
+              <h2 className="text-2xl font-black text-gray-900">Bala</h2>
+              <p className="text-xs font-bold text-blue-600">Admin • System Architect</p>
             </div>
             <span className="badge-active self-center md:self-auto">Account Active</span>
           </div>
 
           <p className="text-xs text-gray-500 mt-2">
-            alex.mercer@equix.edu • Session ID: #ADM-882910 • IP: 192.168.1.100
+            bala@equix.edu • Session ID: #ADM-882910 • IP: 192.168.1.100
           </p>
         </div>
       </div>
@@ -35,7 +35,7 @@ export default function AdminProfileView() {
           
           <div>
             <label className="block text-xs font-bold text-gray-700 mb-1">Full Name</label>
-            <input type="text" defaultValue="Alex Mercer" className="w-full border border-gray-300 rounded-xl px-3 py-2 text-xs font-semibold outline-none" />
+            <input type="text" defaultValue="Bala" className="w-full border border-gray-300 rounded-xl px-3 py-2 text-xs font-semibold outline-none" />
           </div>
 
           <div>
@@ -45,7 +45,7 @@ export default function AdminProfileView() {
 
           <div>
             <label className="block text-xs font-bold text-gray-700 mb-1">Role Title</label>
-            <input type="text" disabled defaultValue="Super Administrator" className="w-full bg-gray-100 border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold text-gray-600" />
+            <input type="text" disabled defaultValue="Admin" className="w-full bg-gray-100 border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold text-gray-600" />
           </div>
         </div>
 

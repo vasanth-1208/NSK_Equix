@@ -9,6 +9,23 @@ import { Heading } from "../../../components/ui/Heading";
 import { Text } from "../../../components/ui/Text";
 import { cn } from "../../../lib/utils";
 
+const marqueeTopics = [
+  "Learn Algebra",
+  "Master Geometry",
+  "Explore Calculus",
+  "Probability",
+  "Statistics",
+  "Artificial Intelligence",
+  "Problem Solving",
+  "Critical Thinking",
+  "Discrete Mathematics",
+  "Linear Vectors",
+  "Complex Analysis",
+  "Differential Manifolds",
+];
+
+const marqueeSymbols = ["π", "Σ", "∞", "∫", "√", "Δ", "∂", "≈", "∇", "⊕"];
+
 export function WelcomeHero() {
   return (
     <Card tilt={false} hoverGlow={false} className="overflow-hidden border border-blue-100 bg-white/85 p-0 shadow-[0_24px_80px_rgba(37,99,235,0.1)]">
@@ -60,6 +77,31 @@ export function WelcomeHero() {
               <Target className="h-4 w-4" />
               View roadmap
             </Button>
+          </div>
+
+          <div className="overflow-hidden rounded-[24px] border border-blue-200/70 bg-gradient-to-r from-blue-600 via-blue-700 to-blue-600 px-4 py-5 shadow-[0_18px_50px_rgba(37,99,235,0.22)]">
+            <div className="flex items-center gap-3 overflow-hidden">
+              <div className="flex min-w-max animate-[marquee-left_28s_linear_infinite] items-center gap-3 whitespace-nowrap will-change-transform">
+                {[...marqueeTopics, ...marqueeTopics].map((topic, index) => (
+                  <span
+                    key={`${topic}-${index}`}
+                    className="rounded-full border border-white/15 bg-white/10 px-5 py-2 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm"
+                  >
+                    {topic}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-5 flex items-center gap-6 overflow-hidden">
+              <div className="flex min-w-max animate-[marquee-right_22s_linear_infinite] items-center gap-8 whitespace-nowrap text-white/75 will-change-transform">
+                {[...marqueeSymbols, ...marqueeSymbols].map((symbol, index) => (
+                  <span key={`${symbol}-${index}`} className="text-3xl font-semibold">
+                    {symbol}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>

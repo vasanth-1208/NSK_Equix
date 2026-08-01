@@ -114,8 +114,8 @@ export default function Header({ title, setSidebarOpen, activeTab, setActiveTab 
                 className="w-8 h-8 rounded-full object-cover border border-blue-500" 
               />
               <div className="text-left hidden md:block">
-                <span className="block text-xs font-bold text-gray-900 leading-tight">Alex Mercer</span>
-                <span className="block text-[10px] text-blue-600 font-semibold">Super Admin</span>
+                <span className="block text-xs font-bold text-gray-900 leading-tight">Bala</span>
+                <span className="block text-[10px] text-blue-600 font-semibold">Admin</span>
               </div>
             </button>
 
@@ -128,7 +128,14 @@ export default function Header({ title, setSidebarOpen, activeTab, setActiveTab 
             </button>
 
             <button 
-              onClick={() => alert('Admin logged out successfully.')}
+              onClick={async () => {
+                try {
+                  await fetch("/api/auth/session", { method: "DELETE" });
+                } catch (error) {
+                  console.warn("Unable to clear auth session", error);
+                }
+                window.location.href = "/login/administrator";
+              }}
               title="Logout"
               className="p-2 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-xl transition-colors"
             >

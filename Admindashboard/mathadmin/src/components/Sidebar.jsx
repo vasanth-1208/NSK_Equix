@@ -42,14 +42,14 @@ export default function Sidebar({ activeTab, setActiveTab, sidebarOpen, setSideb
       `}>
         {/* Top Brand Header */}
         <div>
-          <div className="h-20 px-6 flex items-center justify-between border-b border-gray-100">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
-                <Calculator className="w-6 h-6 stroke-[2.5]" />
+        <div className="h-20 px-6 flex items-center justify-between border-b border-gray-100">
+          <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 to-sky-400 flex items-center justify-center text-white shadow-lg shadow-blue-500/20">
+                <span className="font-display text-lg font-black">E</span>
               </div>
               <div>
-                <span className="text-xl font-extrabold tracking-tight text-gray-900">Equi<span className="text-blue-600">X</span></span>
-                <span className="block text-[10px] font-semibold text-blue-600 tracking-wider uppercase">Math Admin Suite</span>
+                <p className="text-sm font-semibold text-slate-900">EquiX</p>
+                <p className="text-xs text-slate-500">Admin Dashboard</p>
               </div>
             </div>
             
@@ -99,12 +99,12 @@ export default function Sidebar({ activeTab, setActiveTab, sidebarOpen, setSideb
           <div className="flex items-center gap-3 p-2 rounded-xl bg-white border border-gray-200/80 shadow-xs">
             <img 
               src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" 
-              alt="Alex Mercer"
+              alt="Bala"
               className="w-9 h-9 rounded-full object-cover border border-blue-200" 
             />
             <div className="flex-1 min-w-0">
-              <p className="text-xs font-bold text-gray-900 truncate">Alex Mercer</p>
-              <p className="text-[11px] text-gray-500 truncate">Super Administrator</p>
+              <p className="text-xs font-bold text-gray-900 truncate">Bala</p>
+              <p className="text-[11px] text-gray-500 truncate">Admin</p>
             </div>
             <div className="w-2 h-2 rounded-full bg-emerald-500 shadow-xs shadow-emerald-500/50" />
           </div>

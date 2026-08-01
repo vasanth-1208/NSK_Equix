@@ -165,7 +165,7 @@ export function MobileDrawer({ navLinks, onScrollTo }: MobileDrawerProps) {
                   Login
                 </Link>
                 <Link
-                  href="/signup/student"
+                  href="/courses"
                   className="w-full rounded-xl bg-blue-600 px-4 py-3 text-center font-medium text-white shadow-lg shadow-blue-500/20 transition hover:bg-blue-500"
                   onClick={() => setOpen(false)}
                 >

@@ -11,7 +11,7 @@ import { Card } from "../../components/ui/Card";
 import { Heading } from "../../components/ui/Heading";
 import { Text } from "../../components/ui/Text";
 import { cn } from "../../lib/utils";
-import { buildAuthHref, createAuthSession } from "../../lib/auth-session";
+import { buildAuthHref, createAuthSession, resolveDashboardPath } from "../../lib/auth-session";
 import { authModeConfig, authRoles } from "./constants";
 import type { AuthMode, AuthRoleId } from "./types";
 
@@ -108,8 +108,7 @@ export function AuthPage({ mode, nextPath = "/dashboard", initialRole = "student
 
     const formData = new FormData(event.currentTarget);
     setIsSubmitting(true);
-    const resolvedNextPath =
-      nextPath === "/dashboard" && selectedRole !== "student" ? "/contributor/dashboard" : nextPath;
+    const resolvedNextPath = resolveDashboardPath(selectedRole, nextPath);
 
     try {
       await createAuthSession({
@@ -423,3 +422,4 @@ export function AuthPage({ mode, nextPath = "/dashboard", initialRole = "student
     </div>
   );
 }
+
