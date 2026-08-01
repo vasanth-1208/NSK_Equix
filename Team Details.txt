@@ -10,4 +10,11 @@ Project Report : Nexus_Super_Kings_Report.pdf
 PPT : Nexus_Super_Kings_ppt.pdf
 Software Requirements Specification (SRS) : Nexus_Super_king_SRS.docx
 
+
+Links : 
+
+Project Report : https://drive.google.com/file/d/1J95ykl7MBvYxC5FZahi8q3FM_Jp_YOCx/view?usp=drive_link
+PPT : https://drive.google.com/file/d/1KZfwjxSo2Njvoz8XnvAoHHjd518SEr5V/view?usp=drive_link
+Software Requirements Specification (SRS) : https://docs.google.com/document/d/1TFwtQ-kIbaspRPh1x4gAsk-jYJsHfLcFxngOyNuCdm4/edit?usp=drive_link
+
 All above Documents are attached.
