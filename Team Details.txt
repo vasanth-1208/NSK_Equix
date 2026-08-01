@@ -1,0 +1,13 @@
+Team Name: Nexus Super Kings
+
+Team Lead: VASANTHARAJ M - 7376241CS453
+Member 1: BALAKUMAR V - 7376241CS445
+Member 2: SHOBIKA P - 7376241CS388
+Member 3: SELVASOBIKA M - 7376241CS376
+
+
+Project Report : Nexus_Super_Kings_Report.pdf
+PPT : Nexus_Super_Kings_ppt.pdf
+Software Requirements Specification (SRS) : Nexus_Super_king_SRS.docx
+
+All above Documents are attached.

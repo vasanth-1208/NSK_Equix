@@ -185,80 +185,80 @@ export const QuizPage: React.FC<QuizPageProps> = ({
 
     if (topic === 'Coordinate Geometry') {
       switch (rawId) {
-        case 1: return <Q1_CoordinateGridExplorer onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 2: return <Q2_QuadrantIdentifier onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 3: return <Q3_DistanceMidpointCalc onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 4: return <Q4_SlopeRiseRunBuilder onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 5: return <Q5_ReflectionTransform onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 6: return <Q6_LineEquationPlotter onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 7: return <Q7_PolygonPerimeterGrid onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 8: return <Q8_ParallelPerpendicularLines onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 9: return <Q9_VectorTranslation onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 10: return <Q10_CoordinateCityMission onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 1: return <Q1_CoordinateGridExplorer soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 2: return <Q2_QuadrantIdentifier soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 3: return <Q3_DistanceMidpointCalc soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 4: return <Q4_SlopeRiseRunBuilder soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 5: return <Q5_ReflectionTransform soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 6: return <Q6_LineEquationPlotter soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 7: return <Q7_PolygonPerimeterGrid soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 8: return <Q8_ParallelPerpendicularLines soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 9: return <Q9_VectorTranslation soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 10: return <Q10_CoordinateCityMission soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
         default: return null;
       }
     }
 
     if (topic === 'Linear Algebra') {
       switch (rawId) {
-        case 1: return <Q1_DragDropEquation state={qState.selectedAnswer} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 2: return <Q2_MatchFollowing state={qState.selectedAnswer} questionData={question} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 3: return <Q3_GraphPlotting state={qState.selectedAnswer} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 4: return <Q4_BuildEquation state={qState.selectedAnswer} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 5: return <Q5_IdentifyGraph state={qState.selectedAnswer} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 6: return <Q6_BalanceScale state={qState.selectedAnswer} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 7: return <Q7_CoordinatePlacement state={qState.selectedAnswer} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 8: return <Q8_ShadeRegion state={qState.selectedAnswer} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 9: return <Q9_MissingStep state={qState.selectedAnswer} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 10: return <Q10_RealWorldChallenge state={qState.selectedAnswer} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 1: return <Q1_DragDropEquation state={qState.selectedAnswer} soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 2: return <Q2_MatchFollowing state={qState.selectedAnswer} questionData={question} soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 3: return <Q3_GraphPlotting state={qState.selectedAnswer} soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 4: return <Q4_BuildEquation state={qState.selectedAnswer} soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 5: return <Q5_IdentifyGraph state={qState.selectedAnswer} soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 6: return <Q6_BalanceScale state={qState.selectedAnswer} soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 7: return <Q7_CoordinatePlacement state={qState.selectedAnswer} soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 8: return <Q8_ShadeRegion state={qState.selectedAnswer} soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 9: return <Q9_MissingStep state={qState.selectedAnswer} soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 10: return <Q10_RealWorldChallenge state={qState.selectedAnswer} soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
         default: return null;
       }
     }
 
     if (topic === 'Pythagoras') {
       switch (rawId) {
-        case 1: return <Q1_TriangleHypotenuseCalc onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 2: return <Q2_PythagorasProofSquares onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 3: return <Q3_FindMissingLeg onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 4: return <Q4_LadderWallSimulation onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 5: return <Q5_PythagoreanTripleMatcher onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 6: return <Q6_DiagonalDistanceGrid onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 7: return <Q7_3DRoomDiagonal onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 8: return <Q8_IsRightTriangleChecker onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 9: return <Q9_ShadowHeightCalc onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 10: return <Q10_PythagorasRescueMission onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 1: return <Q1_TriangleHypotenuseCalc soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 2: return <Q2_PythagorasProofSquares soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 3: return <Q3_FindMissingLeg soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 4: return <Q4_LadderWallSimulation soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 5: return <Q5_PythagoreanTripleMatcher soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 6: return <Q6_DiagonalDistanceGrid soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 7: return <Q7_3DRoomDiagonal soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 8: return <Q8_IsRightTriangleChecker soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 9: return <Q9_ShadowHeightCalc soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 10: return <Q10_PythagorasRescueMission soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
         default: return null;
       }
     }
 
     if (topic === 'Circles') {
       switch (rawId) {
-        case 1: return <Q1_CirclePartsDragDrop state={qState.selectedAnswer} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 2: return <Q2_CircleConceptMatch state={qState.selectedAnswer} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 3: return <Q3_PlaygroundDesign state={qState.selectedAnswer} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 4: return <Q4_SatelliteOrbit state={qState.selectedAnswer} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 5: return <Q5_BuildCircleAssembly state={qState.selectedAnswer} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 6: return <Q6_FerrisWheel state={qState.selectedAnswer} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 7: return <Q7_PizzaFactoryArc onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 8: return <Q8_CompassDrawingTool onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 9: return <Q9_CircularGardenFence onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 10: return <Q10_MegaSportsComplex onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 1: return <Q1_CirclePartsDragDrop state={qState.selectedAnswer} soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 2: return <Q2_CircleConceptMatch state={qState.selectedAnswer} soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 3: return <Q3_PlaygroundDesign state={qState.selectedAnswer} soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 4: return <Q4_SatelliteOrbit state={qState.selectedAnswer} soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 5: return <Q5_BuildCircleAssembly state={qState.selectedAnswer} soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 6: return <Q6_FerrisWheel state={qState.selectedAnswer} soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 7: return <Q7_PizzaFactoryArc soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 8: return <Q8_CompassDrawingTool soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 9: return <Q9_CircularGardenFence soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 10: return <Q10_MegaSportsComplex soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
         default: return null;
       }
     }
 
     if (topic === 'Probability') {
       switch (rawId) {
-        case 1: return <Q1_DragDropProbabilityMatch onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 2: return <Q2_AnimatedDiceSimulator onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 3: return <Q3_PlayingCardChallenge onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 4: return <Q4_SpinTheWheel onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 5: return <Q5_MarbleBagSimulation onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 6: return <Q6_CoinFlipLab onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 7: return <Q7_CountTheOutcomes onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 8: return <Q8_TreasureChestProbability onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 9: return <Q9_RealLifeCityProbability onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
-        case 10: return <Q10_ProbabilityGameArena onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 1: return <Q1_DragDropProbabilityMatch soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 2: return <Q2_AnimatedDiceSimulator soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 3: return <Q3_PlayingCardChallenge soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 4: return <Q4_SpinTheWheel soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 5: return <Q5_MarbleBagSimulation soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 6: return <Q6_CoinFlipLab soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 7: return <Q7_CountTheOutcomes soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 8: return <Q8_TreasureChestProbability soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 9: return <Q9_RealLifeCityProbability soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
+        case 10: return <Q10_ProbabilityGameArena soundEnabled={false} onStateChange={(ans: any, isCorr: boolean) => handleCustomStateChange(question.id, ans, isCorr)} />;
         default: return null;
       }
     }
