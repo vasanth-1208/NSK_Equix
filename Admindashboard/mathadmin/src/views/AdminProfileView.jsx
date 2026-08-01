@@ -7,11 +7,9 @@ export default function AdminProfileView() {
       
       {/* Profile Card Header */}
       <div className="card-eq p-6 flex flex-col md:flex-row items-center gap-6">
-        <img 
-          src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=250&auto=format&fit=crop&q=80" 
-          alt="Bala" 
-          className="w-24 h-24 rounded-3xl object-cover border-4 border-blue-600 shadow-xl"
-        />
+        <div className="w-24 h-24 rounded-3xl border-4 border-blue-600 shadow-xl bg-gradient-to-br from-blue-600 to-sky-400 flex items-center justify-center text-white font-black text-4xl">
+          B
+        </div>
 
         <div className="flex-1 text-center md:text-left">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-2">

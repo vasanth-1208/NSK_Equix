@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { CourseLearningApp } from "../../../../../features/course-learning-original/CourseLearningApp";
+import PythagorasLabPage from "../../../../../../new_pages_for_courses/prachanikal/src/components/page2_pythagoras/PythagorasPage.jsx";
 
 export const metadata = {
   title: "Pythagoras' Theorem | EquiX",
@@ -17,6 +17,6 @@ export default async function PythagorasPage({
     notFound();
   }
 
-  return <CourseLearningApp initialActivePage="pythagoras" />;
+  return <PythagorasLabPage />;
 }
 

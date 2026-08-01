@@ -1,5 +1,7 @@
 "use client";
 
+import { EquiXBrandWordmark } from "../../../components/shared/EquiXBrandWordmark";
+
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
@@ -178,8 +180,9 @@ export function CourseDetailView({ detail }: { detail: CourseDetail }) {
     <div className="h-screen overflow-hidden bg-[radial-gradient(circle_at_top,_#ffffff_0%,_#f4f8ff_45%,_#eaf3ff_100%)] text-slate-900">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-blue-100/80 bg-white/90 backdrop-blur-xl">
         <div className="mx-auto flex h-[74px] max-w-[1600px] items-center gap-6 px-4 sm:px-6 lg:px-8">
-          <Link href="/dashboard" className="flex items-center gap-2">
-            <span className="text-[34px] font-[700] tracking-[-0.06em] text-slate-900">EquiX</span>
+          <Link href="/dashboard" className="flex items-center gap-2.5">
+            <img src="/equix-logo.png" alt="EquiX Logo" className="h-9 w-9 object-contain" />
+            <EquiXBrandWordmark size="lg" showDot={false} />
           </Link>
 
           <nav className="hidden items-center gap-8 md:flex">

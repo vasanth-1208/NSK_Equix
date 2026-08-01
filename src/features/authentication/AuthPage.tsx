@@ -10,6 +10,7 @@ import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
 import { Heading } from "../../components/ui/Heading";
 import { Text } from "../../components/ui/Text";
+import { EquiXBrandWordmark } from "../../components/shared/EquiXBrandWordmark";
 import { cn } from "../../lib/utils";
 import { buildAuthHref, createAuthSession, resolveDashboardPath } from "../../lib/auth-session";
 import { authModeConfig, authRoles } from "./constants";
@@ -136,13 +137,9 @@ export function AuthPage({ mode, nextPath = "/dashboard", initialRole = "student
       <main className="relative z-10 mx-auto grid min-h-screen w-full max-w-7xl items-start gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
         <section className="space-y-8">
           <div className="flex items-center justify-between">
-            <Link href="/" className="inline-flex items-center gap-2 group focus:outline-none">
-              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-sky-400 text-white shadow-lg shadow-blue-500/20">
-                <span className="font-display text-lg font-black">E</span>
-              </div>
-              <span className="font-display text-lg font-bold tracking-tight text-slate-900">
-                EquiX<span className="text-blue-600">.</span>
-              </span>
+            <Link href="/" className="inline-flex items-center gap-2.5 group focus:outline-none">
+              <img src="/equix-logo.png" alt="EquiX Logo" className="h-10 w-10 object-contain group-hover:scale-105 transition-all" />
+              <EquiXBrandWordmark size="lg" />
             </Link>
           </div>
 

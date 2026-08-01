@@ -77,9 +77,7 @@ export function Sidebar({ isCollapsed, setIsCollapsed, isMobileOpen, setIsMobile
             }`}
           >
             <Link href="/admin/dashboard" className="flex items-center gap-3 overflow-hidden">
-              <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-[12.5px] bg-gradient-to-br from-blue-600 to-sky-400 text-white shadow-lg shadow-blue-500/20">
-                <span className="font-display text-lg font-black">E</span>
-              </div>
+              <img src="/equix-logo.png" alt="EquiX Logo" className="h-10 w-10 object-contain drop-shadow-sm flex-shrink-0" />
               {!isCollapsed && (
                 <div>
                   <p className="text-sm font-semibold text-slate-900">{adminBrand.productName}</p>

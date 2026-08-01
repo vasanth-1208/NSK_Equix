@@ -94,59 +94,22 @@ export function Hero() {
               size="lg"
               isMagnetic
               glow
-              onClick={handleScrollToDemo}
+              onClick={() => router.push("/courses")}
               className="w-full sm:w-auto group"
             >
-              <span>Explore Interactive Demos</span>
+              <span>Explore Courses</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Button>
             <Button
               variant="outline"
               size="lg"
               className="w-full sm:w-auto"
-              onClick={() => router.push("/courses")}
+              onClick={handleScrollToDemo}
             >
-              View Curriculums
+              Explore Demo
             </Button>
           </motion.div>
 
-          {/* Social Proof Trust Badges */}
-          <motion.div
-            variants={heroText}
-            className="flex flex-wrap items-center gap-6 mt-4 pt-6 border-t border-blue-100 w-full"
-          >
-            <div className="flex items-center gap-2">
-              <div className="flex -space-x-2">
-                {[1, 2, 3, 4].map((i) => (
-                  <div
-                    key={i}
-                    className="w-8 h-8 rounded-full border border-blue-100 bg-blue-50 flex items-center justify-center text-[10px] font-bold text-blue-700"
-                  >
-                    U{i}
-                  </div>
-                ))}
-              </div>
-              <div className="text-left">
-                <div className="flex items-center gap-1">
-                  <Users className="w-3.5 h-3.5 text-blue-500" />
-                  <span className="text-xs font-bold text-slate-900">45,000+ Students</span>
-                </div>
-                <span className="text-[10px] text-slate-500">Learning mathematical concepts actively</span>
-              </div>
-            </div>
-
-            <div className="h-6 w-px bg-blue-100" />
-
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-full bg-sky-500/10 flex items-center justify-center">
-                <Trophy className="w-4 h-4 text-sky-500" />
-              </div>
-              <div className="text-left">
-                <span className="text-xs font-bold text-slate-900 block">Award-Winning UI/UX</span>
-                <span className="text-[10px] text-slate-500">EdTech Innovation Excellence 2026</span>
-              </div>
-            </div>
-          </motion.div>
         </motion.div>
 
         {/* Right Side: Interactive Floating Glass Card Visualizer */}

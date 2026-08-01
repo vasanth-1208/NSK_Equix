@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { motion } from "framer-motion";
 import { Button } from "../../../components/ui/Button";
 import { Card } from "../../../components/ui/Card";
+import { EquiXBrandWordmark } from "../../../components/shared/EquiXBrandWordmark";
 import { cn } from "../../../lib/utils";
 import type { DashboardIconKey, DashboardSectionId } from "../types";
 import {
@@ -76,12 +77,10 @@ export function Sidebar({ collapsed, onToggle, onNavigate, items, activeId }: Si
     >
       <div className="space-y-6 p-4">
         <div className={cn("flex items-center gap-3 rounded-2xl border border-blue-100 bg-white p-3 shadow-sm", collapsed && "justify-center")}>
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-sky-400 text-white shadow-lg shadow-blue-500/20">
-            <span className="font-display text-lg font-black">E</span>
-          </div>
+          <img src="/equix-logo.png" alt="EquiX Logo" className="h-10 w-10 object-contain drop-shadow-sm" />
           {!collapsed && (
             <div>
-              <p className="text-sm font-semibold text-slate-900">EquiX</p>
+              <EquiXBrandWordmark size="sm" showDot={false} />
               <p className="text-xs text-slate-500">Learning Dashboard</p>
             </div>
           )}

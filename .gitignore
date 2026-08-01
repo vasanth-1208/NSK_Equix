@@ -20,6 +20,12 @@
 # production
 /build
 
+# archives / local exports
+*.zip
+*.7z
+*.rar
+images.zip
+
 # misc
 .DS_Store
 *.pem
@@ -35,6 +41,9 @@ yarn-error.log*
 
 # vercel
 .vercel
+
+# Next.js/Turbopack local cache
+.turbo/
 
 # typescript
 *.tsbuildinfo

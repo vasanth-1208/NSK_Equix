@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { CourseLearningApp } from "../../../../../features/course-learning-original/CourseLearningApp";
+import MeasuringSeparationLabPage from "../../../../../../new_pages_for_courses/prachanikal/src/components/page1_separation/MeasuringSeparationPage.jsx";
 
 export const metadata = {
   title: "Measuring Separation | EquiX",
@@ -17,6 +17,6 @@ export default async function MeasuringSeparationPage({
     notFound();
   }
 
-  return <CourseLearningApp initialActivePage="separation" />;
+  return <MeasuringSeparationLabPage />;
 }
 

@@ -18,6 +18,7 @@ import {
   User,
   Users,
 } from "lucide-react";
+import { EquiXBrandWordmark } from "../../../components/shared/EquiXBrandWordmark";
 import { contributorBrand } from "../constants";
 
 interface SidebarProps {
@@ -62,14 +63,10 @@ export function Sidebar({
         <div className="flex min-h-0 flex-1 flex-col space-y-6 p-4">
           <div className={`flex items-center gap-3 rounded-[12.5px] border border-blue-100 bg-white p-3 shadow-sm ${isCollapsed ? "justify-center" : ""}`}>
             <Link href="/contributor/dashboard" className="flex items-center gap-3 overflow-hidden">
-              <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-[12.5px] bg-gradient-to-br from-blue-600 to-sky-400 text-white shadow-lg shadow-blue-500/20">
-                <span className="font-display text-lg font-black">E</span>
-              </div>
+              <img src="/equix-logo.png" alt="EquiX Logo" className="h-10 w-10 flex-shrink-0 object-contain drop-shadow-sm" />
               {!isCollapsed && (
                 <div>
-                  <p className="text-sm font-semibold text-slate-900">
-                    {contributorBrand.productName}
-                  </p>
+                  <EquiXBrandWordmark size="sm" />
                   <p className="text-xs text-slate-500">{contributorBrand.dashboardName}</p>
                 </div>
               )}

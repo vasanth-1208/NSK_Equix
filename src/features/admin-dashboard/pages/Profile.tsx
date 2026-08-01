@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { User, Check } from 'lucide-react';
+import { adminBrand } from '../constants';
 
 export const Profile: React.FC = () => {
-  const [name, setName] = useState('Balakumar');
+  const [name, setName] = useState(adminBrand.adminName);
   const [email, setEmail] = useState('aris.thorne@equix.edu');
   const [saved, setSaved] = useState(false);
 
@@ -31,15 +32,13 @@ export const Profile: React.FC = () => {
 
       <div className="p-6 rounded-[12.5px] white-card space-y-6 bg-white border border-slate-200">
         <div className="flex items-center gap-4">
-          <img
-            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=250&q=80"
-            alt="Balakumar"
-            className="w-20 h-20 rounded-full object-cover border-4 border-[#2563EB] shadow-md"
-          />
+          <div className="w-20 h-20 rounded-full flex items-center justify-center bg-gradient-to-br from-blue-600 to-sky-400 text-white font-black text-3xl shadow-lg border-4 border-blue-500">
+            {adminBrand.avatarInitial}
+          </div>
           <div>
             <h2 className="text-xl font-extrabold text-slate-900">{name}</h2>
-            <p className="text-xs text-[#2563EB] font-semibold">Senior Professor • Mathematics & Data Science</p>
-            <p className="text-[11px] text-slate-400 mt-0.5 font-mono">Member ID: EQX-COORD-8890</p>
+            <p className="text-xs text-[#2563EB] font-semibold">{adminBrand.memberRole}</p>
+            <p className="text-[11px] text-slate-400 mt-0.5 font-mono">Member ID: EQX-ADM-8890</p>
           </div>
         </div>
 

@@ -44,8 +44,8 @@ export default function Sidebar({ activeTab, setActiveTab, sidebarOpen, setSideb
         <div>
         <div className="h-20 px-6 flex items-center justify-between border-b border-gray-100">
           <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 to-sky-400 flex items-center justify-center text-white shadow-lg shadow-blue-500/20">
-                <span className="font-display text-lg font-black">E</span>
+              <div className="w-10 h-10 rounded-2xl bg-white border border-blue-100 flex items-center justify-center shadow-lg shadow-blue-500/10 overflow-hidden">
+                <img src="/equix-logo.png" alt="EquiX" className="w-8 h-8 object-contain" />
               </div>
               <div>
                 <p className="text-sm font-semibold text-slate-900">EquiX</p>
@@ -97,11 +97,9 @@ export default function Sidebar({ activeTab, setActiveTab, sidebarOpen, setSideb
         {/* Footer Admin Status */}
         <div className="p-4 border-t border-gray-100 bg-gray-50/50">
           <div className="flex items-center gap-3 p-2 rounded-xl bg-white border border-gray-200/80 shadow-xs">
-            <img 
-              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" 
-              alt="Bala"
-              className="w-9 h-9 rounded-full object-cover border border-blue-200" 
-            />
+            <div className="w-9 h-9 rounded-full border border-blue-200 bg-gradient-to-br from-blue-600 to-sky-400 text-white font-black flex items-center justify-center text-xs">
+              B
+            </div>
             <div className="flex-1 min-w-0">
               <p className="text-xs font-bold text-gray-900 truncate">Bala</p>
               <p className="text-[11px] text-gray-500 truncate">Admin</p>

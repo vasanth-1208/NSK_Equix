@@ -1,9 +1,12 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { EquiXBrandWordmark } from "../../../components/shared/EquiXBrandWordmark";
 import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, Layers3, Sparkles } from "lucide-react";
 import { Badge } from "../../../components/ui/Badge";
 import type { CourseDetail } from "../course-detail-data";
-import { slugifyCourseTitle } from "../course-slug";
+import { getCourseLessonRoute, slugifyCourseTitle } from "../course-slug";
 import { cn } from "../../../lib/utils";
 
 type CourseLessonViewProps = {
@@ -41,15 +44,6 @@ function findLesson(detail: CourseDetail, lessonSlug: string): LessonMatch {
   };
 }
 
-function lessonPath(courseSlug: string, levelTitle: string, lesson: string) {
-  const levelSlug = slugifyCourseTitle(levelTitle);
-  if (levelSlug === "measuring-separation") {
-    return `/courses/${courseSlug}/lessons/${levelSlug}`;
-  }
-
-  return `/courses/${courseSlug}/lessons/${slugifyCourseTitle(lesson)}`;
-}
-
 export function CourseLessonView({ detail, lessonSlug }: CourseLessonViewProps) {
   const matched = findLesson(detail, lessonSlug);
   const level = detail.levels[matched.levelIndex] ?? detail.levels[0];
@@ -65,8 +59,9 @@ export function CourseLessonView({ detail, lessonSlug }: CourseLessonViewProps) 
     <div className="min-h-screen bg-[radial-gradient(circle_at_top,_#ffffff_0%,_#f4f8ff_45%,_#eaf3ff_100%)] text-slate-900">
       <header className="sticky top-0 z-50 border-b border-blue-100/80 bg-white/90 backdrop-blur-xl">
         <div className="mx-auto flex h-[74px] max-w-[1600px] items-center gap-6 px-4 sm:px-6 lg:px-8">
-          <Link href="/dashboard" className="flex items-center gap-2">
-            <span className="text-[34px] font-[700] tracking-[-0.06em] text-slate-900">EquiX</span>
+          <Link href="/dashboard" className="flex items-center gap-2.5">
+            <img src="/equix-logo.png" alt="EquiX Logo" className="h-9 w-9 object-contain" />
+            <EquiXBrandWordmark size="lg" showDot={false} />
           </Link>
 
           <nav className="hidden items-center gap-8 md:flex">
@@ -89,7 +84,7 @@ export function CourseLessonView({ detail, lessonSlug }: CourseLessonViewProps) 
               Back to course
             </Link>
             <Link
-              href={lessonPath(detail.slug, level.title, nextLesson)}
+              href={getCourseLessonRoute(detail.slug, level.title, nextLesson)}
               className="rounded-full bg-gradient-to-r from-blue-600 to-sky-500 px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(37,99,235,0.22)] transition hover:shadow-[0_14px_36px_rgba(37,99,235,0.28)]"
             >
               Continue
@@ -153,7 +148,7 @@ export function CourseLessonView({ detail, lessonSlug }: CourseLessonViewProps) 
                   return (
                     <Link
                       key={lessonItem}
-                      href={lessonPath(detail.slug, level.title, lessonItem)}
+                      href={getCourseLessonRoute(detail.slug, level.title, lessonItem)}
                       className={cn(
                         "flex items-center justify-between rounded-[12.5px] border px-4 py-3 transition",
                         isActive
@@ -192,14 +187,14 @@ export function CourseLessonView({ detail, lessonSlug }: CourseLessonViewProps) 
 
                 <div className="mt-5 flex flex-wrap gap-3">
                   <Link
-                    href={lessonPath(detail.slug, level.title, lesson)}
+                    href={getCourseLessonRoute(detail.slug, level.title, lesson)}
                     className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(37,99,235,0.22)] transition hover:bg-blue-700"
                   >
                     <ArrowRight className="h-4 w-4" />
                     Open lesson
                   </Link>
                   <Link
-                    href={lessonPath(detail.slug, nextLevel?.title ?? level.title, nextLesson)}
+                    href={getCourseLessonRoute(detail.slug, nextLevel?.title ?? level.title, nextLesson)}
                     className="inline-flex items-center justify-center gap-2 rounded-full border border-blue-200 bg-white px-4 py-2.5 text-sm font-semibold text-blue-600 transition hover:border-blue-300 hover:bg-blue-50"
                   >
                     Continue
@@ -262,7 +257,7 @@ export function CourseLessonView({ detail, lessonSlug }: CourseLessonViewProps) 
                 return (
                   <Link
                     key={lessonItem}
-                    href={lessonPath(detail.slug, level.title, lessonItem)}
+                    href={getCourseLessonRoute(detail.slug, level.title, lessonItem)}
                     className={cn(
                       "inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-semibold transition",
                       isActive
@@ -279,7 +274,7 @@ export function CourseLessonView({ detail, lessonSlug }: CourseLessonViewProps) 
 
           <div className="grid gap-4 md:grid-cols-2">
             <Link
-              href={previousLesson ? lessonPath(detail.slug, level.title, previousLesson) : `/courses/${detail.slug}`}
+              href={previousLesson ? getCourseLessonRoute(detail.slug, level.title, previousLesson) : `/courses/${detail.slug}`}
               className="rounded-[12.5px] border border-blue-100 bg-white p-5 shadow-[0_18px_50px_rgba(37,99,235,0.08)] transition hover:bg-blue-50"
             >
               <div className="flex items-center justify-between gap-3">
@@ -292,7 +287,7 @@ export function CourseLessonView({ detail, lessonSlug }: CourseLessonViewProps) 
             </Link>
 
             <Link
-              href={lessonPath(detail.slug, nextLevel?.title ?? level.title, nextLesson)}
+              href={getCourseLessonRoute(detail.slug, nextLevel?.title ?? level.title, nextLesson)}
               className="rounded-[12.5px] border border-blue-100 bg-white p-5 shadow-[0_18px_50px_rgba(37,99,235,0.08)] transition hover:bg-blue-50"
             >
               <div className="flex items-center justify-between gap-3">

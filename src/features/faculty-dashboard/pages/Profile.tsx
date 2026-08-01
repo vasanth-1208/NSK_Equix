@@ -31,11 +31,9 @@ export const Profile: React.FC = () => {
 
       <div className="p-6 rounded-[12.5px] white-card space-y-6 bg-white border border-slate-200">
         <div className="flex items-center gap-4">
-          <img
-            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=250&q=80"
-            alt="Shobika"
-            className="w-20 h-20 rounded-full object-cover border-4 border-[#2563EB] shadow-md"
-          />
+          <div className="w-20 h-20 rounded-full flex items-center justify-center bg-gradient-to-br from-teal-500 to-emerald-600 text-white font-black text-3xl shadow-lg border-4 border-emerald-400">
+            S
+          </div>
           <div>
             <h2 className="text-xl font-extrabold text-slate-900">{name}</h2>
             <p className="text-xs text-[#2563EB] font-semibold">Senior Professor • Mathematics & Data Science</p>

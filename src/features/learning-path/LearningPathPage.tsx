@@ -29,7 +29,7 @@ import {
   type CourseDetail,
 } from "../courses/course-detail-data";
 import { cn } from "../../lib/utils";
-import { slugifyCourseTitle } from "../courses/course-slug";
+import { getCourseLessonRoute } from "../courses/course-slug";
 
 type LearningModule = {
   id: string;
@@ -278,7 +278,7 @@ export function LearningPathPage() {
                     return (
                       <Link
                         key={lesson}
-                        href={`/courses/${selectedModule.slug}/lessons/${slugifyCourseTitle(lesson)}`}
+                        href={getCourseLessonRoute(selectedModule.slug, currentLevel.title, lesson)}
                         className={cn(
                           "flex w-full items-center justify-between rounded-[12.5px] border px-4 py-3 text-left transition",
                           isCurrent ? "border-brand-200 bg-white shadow-sm" : "border-blue-100 bg-white hover:border-brand-200 hover:bg-blue-50"
@@ -309,7 +309,7 @@ export function LearningPathPage() {
                 </div>
 
                 <div className="flex flex-wrap gap-3">
-                  <Link href={`/courses/${selectedModule.slug}/lessons/${slugifyCourseTitle(currentLesson)}`} className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-700">Resume<ArrowRight className="h-4 w-4" /></Link>
+                  <Link href={getCourseLessonRoute(selectedModule.slug, currentLevel.title, currentLesson)} className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-700">Resume<ArrowRight className="h-4 w-4" /></Link>
                   <Link href={`/courses/${selectedModule.slug}`} className="inline-flex items-center justify-center gap-2 rounded-full border border-blue-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-blue-50">View lessons</Link>
                 </div>
               </div>

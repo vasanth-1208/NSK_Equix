@@ -7,6 +7,7 @@ import { Heading } from "../../../components/ui/Heading";
 import { Text } from "../../../components/ui/Text";
 import { Button } from "../../../components/ui/Button";
 import { useSound } from "../../../providers/SoundProvider";
+import { EquiXBrandWordmark } from "../../../components/shared/EquiXBrandWordmark";
 import { Send, Heart } from "lucide-react";
 
 const TwitterIcon = ({ className }: { className?: string }) => (
@@ -92,14 +93,10 @@ export function Footer() {
           <div className="lg:col-span-2 flex flex-col items-start gap-4 text-left">
             <button
               onClick={handleScrollToTop}
-              className="flex items-center gap-2 group focus:outline-none"
+              className="flex items-center gap-2.5 group focus:outline-none"
             >
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-600 to-sky-400 flex items-center justify-center shadow group-hover:scale-105 transition-all">
-                <span className="text-white font-display font-black text-sm">E</span>
-              </div>
-              <span className="text-slate-900 font-display font-bold text-lg tracking-tight">
-                EquiX<span className="text-blue-500">.</span>
-              </span>
+              <img src="/equix-logo.png" alt="EquiX Logo" className="h-8 w-8 object-contain group-hover:scale-105 transition-all" />
+              <EquiXBrandWordmark size="md" />
             </button>
             <Text className="max-w-xs text-xs">
               A flagship-grade active mathematical playground transforming abstract theories into tactile, readable EdTech simulations.

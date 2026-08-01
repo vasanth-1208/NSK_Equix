@@ -10,6 +10,11 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "EquiX | Interactive Tactile Learning Platform",
   description: "EquiX transforms abstract mathematical equations and scientific concepts into interactive, tactile simulations. Drag nodes, adjust waves, and build visual intuition.",
+  icons: {
+    icon: "/equix-logo.png",
+    shortcut: "/equix-logo.png",
+    apple: "/equix-logo.png",
+  },
   keywords: ["interactive math", "active learning", "tactile EdTech", "visual trigonometry", "Fourier synthesis", "Galton Board simulation"],
   authors: [{ name: "EquiX EdTech Team" }],
   openGraph: {

@@ -108,11 +108,9 @@ export default function Header({ title, setSidebarOpen, activeTab, setActiveTab 
               onClick={() => setActiveTab('admin-profile')}
               className="flex items-center gap-2.5 p-1.5 hover:bg-gray-100/80 rounded-xl transition-all"
             >
-              <img 
-                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" 
-                alt="Admin"
-                className="w-8 h-8 rounded-full object-cover border border-blue-500" 
-              />
+              <div className="w-8 h-8 rounded-full border border-blue-500 bg-gradient-to-br from-blue-600 to-sky-400 text-white font-black flex items-center justify-center text-xs">
+                B
+              </div>
               <div className="text-left hidden md:block">
                 <span className="block text-xs font-bold text-gray-900 leading-tight">Bala</span>
                 <span className="block text-[10px] text-blue-600 font-semibold">Admin</span>

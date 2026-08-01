@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { CourseLearningApp } from "../../../../../features/course-learning-original/CourseLearningApp";
+import CirclesLabPage from "../../../../../../new_pages_for_courses/prachanikal/src/components/page3_circles/CirclesPage.jsx";
 
 export const metadata = {
   title: "Circles & Geometry | EquiX",
@@ -17,6 +17,6 @@ export default async function CirclesPage({
     notFound();
   }
 
-  return <CourseLearningApp initialActivePage="circles" />;
+  return <CirclesLabPage />;
 }
 

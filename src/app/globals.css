@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@800;900&family=Plus+Jakarta+Sans:wght@800;900&display=swap');
 @import "tailwindcss";
 @import "katex/dist/katex.min.css";
 
@@ -247,6 +248,31 @@ html.lenis {
 
 .lenis-scrolling iframe {
   pointer-events: none;
+}
+
+/* Custom EquiX Futuristic Brand Wordmark Typography */
+.equix-brand-wordmark {
+  font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  display: inline-flex;
+  align-items: center;
+  user-select: none;
+}
+
+.equix-brand-wordmark .wordmark-equi {
+  color: #0f172a;
+  font-weight: 900;
+}
+
+.equix-brand-wordmark .wordmark-x {
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+  display: inline-block;
+  transform: skewX(-7deg);
+  margin-left: 0.5px;
 }
 
 

@@ -2,12 +2,13 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion, useScroll, useMotionValueEvent } from "framer-motion";
+import { useScroll, useMotionValueEvent } from "framer-motion";
 import { useAppStore } from "../../../lib/store";
 import { useSound } from "../../../providers/SoundProvider";
 import { MobileDrawer } from "./MobileDrawer";
 import { CommandPalette } from "../../command-palette";
 import { Menu, Search, Volume2, VolumeX } from "lucide-react";
+import { EquiXBrandWordmark } from "../../../components/shared/EquiXBrandWordmark";
 
 export function Navbar() {
   const isMobileOpen = useAppStore((state) => state.isMobileMenuOpen);
@@ -20,31 +21,14 @@ export function Navbar() {
   const { scrollY } = useScroll();
 
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
 
-  // Scroll visibility management (hide on scroll down, reveal on scroll up)
+  // Keep the navbar fixed and visible while updating the scrolled state.
   useMotionValueEvent(scrollY, "change", (latest) => {
-    // 1. Shrink/scrolled background state
     if (latest > 50) {
       setIsScrolled(true);
     } else {
       setIsScrolled(false);
     }
-
-    // 2. Scroll direction visibility tracking
-    if (latest > 120) {
-      if (latest > lastScrollY) {
-        // Scrolling down
-        setIsVisible(false);
-      } else {
-        // Scrolling up
-        setIsVisible(true);
-      }
-    } else {
-      setIsVisible(true);
-    }
-    setLastScrollY(latest);
   });
 
   const scrollToSection = (id: string) => {
@@ -65,29 +49,22 @@ export function Navbar() {
 
   return (
     <>
-      <motion.header
-        initial={{ y: 0 }}
-        animate={{ y: isVisible ? 0 : -100 }}
-        transition={{ duration: 0.3, ease: "easeInOut" }}
+      <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           isScrolled
             ? "py-3 bg-white/90 backdrop-blur-md border-b border-blue-100 shadow-md shadow-blue-100/30"
-            : "py-6 bg-transparent"
+            : "py-6 bg-white/70 backdrop-blur-sm border-b border-blue-50/60"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Logo */}
           <button
             onClick={() => scrollToSection("hero")}
-            className="flex items-center gap-2 group focus:outline-none"
+            className="flex items-center gap-2.5 group focus:outline-none"
             aria-label="EquiX Homepage"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-sky-400 flex items-center justify-center shadow-md shadow-blue-500/20 group-hover:scale-105 transition-all">
-              <span className="text-white font-display font-black text-lg">E</span>
-            </div>
-            <span className="text-slate-900 font-display font-bold text-xl tracking-tight">
-              EquiX<span className="text-blue-600">.</span>
-            </span>
+            <img src="/equix-logo.png" alt="EquiX Logo" className="h-9 w-9 object-contain group-hover:scale-105 transition-all" />
+            <EquiXBrandWordmark size="md" />
           </button>
 
           {/* Desktop links */}
@@ -173,7 +150,7 @@ export function Navbar() {
             </button>
           </div>
         </div>
-      </motion.header>
+      </header>
 
       {/* Drawer Overlay for Mobile */}
       <MobileDrawer navLinks={navLinks} onScrollTo={scrollToSection} />

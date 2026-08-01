@@ -24,7 +24,6 @@ export function Header({ onMobileOpen }: HeaderProps) {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [imgError, setImgError] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -32,7 +31,6 @@ export function Header({ onMobileOpen }: HeaderProps) {
     name: adminBrand.memberName,
     role: adminBrand.memberRole,
     initials: adminBrand.avatarInitial,
-    avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80",
   };
 
   useEffect(() => {
@@ -105,18 +103,9 @@ export function Header({ onMobileOpen }: HeaderProps) {
               className="group flex items-center gap-2 rounded-[12.5px] border border-slate-200 bg-white p-1.5 text-left shadow-2xs transition-all hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 sm:px-2.5 sm:py-2"
               aria-expanded={isDropdownOpen}
             >
-              {!imgError ? (
-                <img
-                  src={AdminInfo.avatarUrl}
-                  alt={AdminInfo.name}
-                  onError={() => setImgError(true)}
-                  className="h-9 w-9 flex-shrink-0 rounded-full border-2 border-[#2563EB] object-cover shadow-2xs"
-                />
-              ) : (
-                <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border-2 border-[#2563EB] bg-[#2563EB] text-xs font-extrabold text-white shadow-2xs">
-                  {AdminInfo.initials}
-                </div>
-              )}
+              <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border-2 border-[#2563EB] bg-[#2563EB] text-xs font-extrabold text-white shadow-2xs">
+                {AdminInfo.initials}
+              </div>
 
               <div className="hidden overflow-hidden pr-1 xl:block">
                 <p className="truncate text-xs font-bold text-slate-900 transition-colors group-hover:text-[#2563EB]">

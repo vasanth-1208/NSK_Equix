@@ -19,7 +19,6 @@ import {
 } from "lucide-react";
 import { AppFrame } from "../app-shell/AppFrame";
 import { Badge } from "../../components/ui/Badge";
-import { Button } from "../../components/ui/Button";
 import { Heading } from "../../components/ui/Heading";
 import { Text } from "../../components/ui/Text";
 import { cn } from "../../lib/utils";
@@ -84,6 +83,7 @@ const practiceModules: PracticeModule[] = [
   },
   {
     id: "geometry-builder",
+    href: "/practice/geometry-builder",
     title: "Geometry Builder",
     description: "Construct lines, circles, triangles, and transformations with precision tools.",
     difficulty: "Intermediate",
@@ -97,6 +97,7 @@ const practiceModules: PracticeModule[] = [
   },
   {
     id: "parameter-visualizer",
+    href: "/practice/parameter-visualizer",
     title: "Parameter Visualizer",
     description: "Move sliders and watch equations transform in real time across multiple families.",
     difficulty: "Intermediate",
@@ -110,6 +111,7 @@ const practiceModules: PracticeModule[] = [
   },
   {
     id: "number-line-explorer",
+    href: "/practice/number-line-explorer",
     title: "Number Line Explorer",
     description: "Move along a dynamic number line and explore integers, fractions, and inequalities.",
     difficulty: "Foundational",
@@ -123,6 +125,7 @@ const practiceModules: PracticeModule[] = [
   },
   {
     id: "step-by-step-solver",
+    href: "/practice/step-by-step-solver",
     title: "Step-by-Step Solver",
     description: "Solve problems one move at a time with validation, hints, and rich solution paths.",
     difficulty: "Intermediate",
@@ -136,6 +139,7 @@ const practiceModules: PracticeModule[] = [
   },
   {
     id: "data-statistics-lab",
+    href: "/practice/data-statistics-lab",
     title: "Data & Statistics Lab",
     description: "Enter datasets and explore statistical summaries and visualizations interactively.",
     difficulty: "Intermediate",
@@ -149,6 +153,7 @@ const practiceModules: PracticeModule[] = [
   },
   {
     id: "probability-simulator",
+    href: "/practice/probability-simulator",
     title: "Probability Simulator",
     description: "Experiment with randomness through coins, dice, cards, spins, and random walks.",
     difficulty: "Advanced",
@@ -261,7 +266,6 @@ function ModuleCard({
 
 export function PracticeLabPage() {
   const [selectedModuleId, setSelectedModuleId] = useState(practiceModules[0].id);
-
   const handleSelect = (moduleId: string) => {
     setSelectedModuleId(moduleId);
   };
@@ -277,4 +281,37 @@ export function PracticeLabPage() {
             <Heading level={1} className="text-3xl font-black tracking-[-0.04em] text-slate-900 sm:text-4xl">
               Practice Lab
             </Heading>
-            <T
+            <Text variant="body" className="max-w-2xl text-[16px] leading-7 text-slate-600">
+              Learn by experimenting, visualizing, constructing, and solving interactive challenges.
+            </Text>
+          </div>
+        </section>
+
+        <section className="space-y-5">
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <Heading level={2} className="text-slate-900">Interactive Modules</Heading>
+              <Text variant="body">Pick a lab to preview the experience and launch the interactive flow.</Text>
+            </div>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {practiceModules.map((module) => (
+              <ModuleCard
+                key={module.id}
+                module={module}
+                selected={module.id === selectedModuleId}
+                onSelect={() => handleSelect(module.id)}
+              />
+            ))}
+          </div>
+        </section>
+
+      </div>
+    </AppFrame>
+  );
+}
+
+export default PracticeLabPage;
+
+

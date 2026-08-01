@@ -228,16 +228,24 @@ export default function MathCanvasHero({ stats, onStartLearning, onExploreCourse
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 leading-[1.1] tracking-tight">
-              Discover the Beauty of <br />
-              <span className="text-gradient-blue relative">
+            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-black leading-[1.08] tracking-tight">
+              <span className="text-[#0f172a]">Touch the </span>
+              <span className="text-[#2563eb] relative inline-block">
                 Mathematics
-                <svg className="absolute left-0 -bottom-2 w-full h-3 text-brand-400 opacity-60" viewBox="0 0 300 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg className="absolute left-0 -bottom-2.5 w-full h-3.5 text-[#3b82f6]/50" viewBox="0 0 300 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M3 9C60 3 200 3 297 9" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/>
                 </svg>
-              </span>{' '}
-              with EquiX
+              </span>
             </h1>
+
+            <p className="text-xl sm:text-2xl font-bold tracking-tight">
+              <span className="text-[#0f172a]">Understand </span>
+              <span className="text-[#2563eb] font-extrabold relative inline-block">
+                Math
+                <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#60a5fa]"></span>
+              </span>
+              <span className="text-[#0f172a]">, Don't Just Memorize.</span>
+            </p>
 
             {/* Subtitle */}
             <div className="flex flex-wrap items-center gap-3 text-lg sm:text-xl font-medium text-slate-600">
